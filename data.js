@@ -1,0 +1,330 @@
+/* ============================================================================
+   data.js - ALL editable content for the portfolio (English + German).
+   - Every visible text is T("English", "Deutsch").
+   - "REVIEW" marks wording proposed by the assistant for the owner to confirm.
+   - Never add phone numbers, home address, date of birth, ID or matriculation
+     numbers, transcripts or private documents to this file.
+   ========================================================================== */
+(function () {
+  "use strict";
+  const T = (en, de) => ({ en, de });
+
+  window.PROFILE = {
+    name: "Rehaan Rithwan",
+    updated: "2026-12-15",
+    location: T("Chemnitz, Germany", "Chemnitz, Deutschland"),
+    siteUrl: "https://10rehaanrithwan-byte.github.io/",
+
+    ui: {
+      skip: T("Skip to content", "Zum Inhalt springen"),
+      menu: T("Menu", "Menü"),
+      print: T("Print profile", "Profil drucken"),
+      theme: T("Switch theme", "Design wechseln"),
+      langLabel: T("Language", "Sprache"),
+      home: T("Home", "Start"),
+      about: T("About", "Über mich"),
+      colleges: T("Colleges", "Hochschulen"),
+      internships: T("Internships", "Praktika"),
+      work: T("Work experience", "Berufserfahrung"),
+      skills: T("Skills", "Fähigkeiten"),
+      goals: T("Goals & venture", "Ziele & Vorhaben"),
+      bucket: T("Bucket list 2027", "Bucket List 2027"),
+      contact: T("Contact", "Kontakt"),
+      viewAll: T("Open full page", "Ganze Seite öffnen"),
+      backHome: T("Back to home", "Zurück zur Startseite"),
+      cta1: T("Academic journey", "Akademischer Weg"),
+      cta2: T("Get in touch", "Kontakt aufnehmen"),
+      nextQuote: T("Next quotation", "Nächstes Zitat"),
+      prevQuote: T("Previous quotation", "Vorheriges Zitat"),
+      principlesTitle: T("Professional principles", "Berufliche Grundsätze"),
+      personalityTitle: T("Personality", "Persönlichkeit"),
+      journeyTitle: T("Academic journey", "Akademischer Weg"),
+      gradesTitle: T("Academic achievements", "Akademische Leistungen"),
+      gradesNote: T("Selected module grades only, not my complete academic record. German scale: 1.0 is the best grade.", "Nur ausgewählte Modulnoten, nicht mein vollständiger Notenspiegel. Deutsche Skala: 1,0 ist die beste Note."),
+      experienceTitle: T("Experience by category", "Erfahrung nach Kategorien"),
+      skillsTitle: T("Technical talents and skills", "Technische Stärken und Fähigkeiten"),
+      skillsHint: T("Choose a category, then select a skill to see where it connects to my work or studies.", "Kategorie wählen, dann eine Fähigkeit auswählen, um den Bezug zu Arbeit oder Studium zu sehen."),
+      all: T("All", "Alle"),
+      projectsTitle: T("Bachelor's capstone and master's thesis", "Bachelor-Abschlussprojekt und Masterarbeit"),
+      directionTitle: T("Career direction and future goals", "Berufliche Richtung und Zukunftsziele"),
+      shortTerm: T("Short-term goal", "Kurzfristiges Ziel"),
+      mediumTerm: T("Medium-term goal", "Mittelfristiges Ziel"),
+      longTerm: T("Long-term goal", "Langfristiges Ziel"),
+      ventureTitle: T("Personal goals and venture", "Persönliche Ziele und Vorhaben"),
+      placeholder: T("Editable placeholder", "Bearbeitbarer Platzhalter"),
+      languagesTitle: T("Languages", "Sprachen"),
+      contactTitle: T("Contact and LinkedIn", "Kontakt und LinkedIn"),
+      contactNote: T("No contact form and no tracking. Use LinkedIn to reach me.", "Kein Kontaktformular und kein Tracking. Am besten erreichen Sie mich über LinkedIn."),
+      emailLabel: T("Email", "E-Mail"),
+      emailPlaceholder: T("[Email address to be added by the site owner]", "[E-Mail-Adresse wird vom Seiteninhaber ergänzt]"),
+      bucketIntro: T("Plans for 2027. Tick items off; your ticks are stored only in your own browser.", "Pläne für 2027. Punkte können abgehakt werden; die Häkchen bleiben nur in Ihrem eigenen Browser."),
+      bucketDone: T("done", "erledigt"),
+      status: T("Status", "Status"),
+      period: T("Period", "Zeitraum"),
+      footer: T("No analytics, no cookies, no forms.", "Keine Analyse, keine Cookies, keine Formulare."),
+      updatedLabel: T("Last updated", "Zuletzt aktualisiert"),
+      cefr: T("CEFR level", "GER-Niveau"),
+      native: T("Native", "Muttersprache"),
+      source: T("Source", "Quelle"),
+      example: T("Example from my background", "Beispiel aus meinem Werdegang"),
+      explore: T("Open section", "Bereich öffnen"),
+      flowTitle: T("How I think about processes", "Wie ich über Prozesse denke"),
+      flowHint: T("Select a step.", "Schritt auswählen."),
+      printName: T("Profile", "Profil"),
+      eduShort: T("Education", "Ausbildung"),
+      workShort: T("Experience", "Erfahrung")
+    },
+
+    pages: {
+      home: {
+        title: T("Rehaan Rithwan | Management and IT, Automation, Business Processes", "Rehaan Rithwan | Management und IT, Automatisierung, Geschäftsprozesse"),
+        desc: T("Portfolio of Rehaan Rithwan: M.Sc. Management and Information Technology student in Chemnitz with a background in IT administration, Python automation and business process management.", "Portfolio von Rehaan Rithwan: Masterstudent Management und Informationstechnologie in Chemnitz mit Erfahrung in IT-Administration, Python-Automatisierung und Geschäftsprozessmanagement.")
+      },
+      education: {
+        title: T("Colleges and studies | Rehaan Rithwan", "Hochschulen und Studium | Rehaan Rithwan"),
+        desc: T("WHZ Zwickau, IBSU Tbilisi (planned) and Chitkara University: the academic path of Rehaan Rithwan.", "WHZ Zwickau, IBSU Tiflis (geplant) und Chitkara University: der akademische Weg von Rehaan Rithwan.")
+      },
+      internships: {
+        title: T("Internships | Rehaan Rithwan", "Praktika | Rehaan Rithwan"),
+        desc: T("Internship experience of Rehaan Rithwan in digital marketing and AI tool evaluation.", "Praktikumserfahrung von Rehaan Rithwan in digitalem Marketing und der Bewertung von KI-Werkzeugen.")
+      },
+      work: {
+        title: T("Work experience | Rehaan Rithwan", "Berufserfahrung | Rehaan Rithwan"),
+        desc: T("IT administration, Python automation and server management: professional experience of Rehaan Rithwan.", "IT-Administration, Python-Automatisierung und Serverbetrieb: Berufserfahrung von Rehaan Rithwan.")
+      },
+      bucket: {
+        title: T("Bucket list 2027 | Rehaan Rithwan", "Bucket List 2027 | Rehaan Rithwan"),
+        desc: T("Goals and plans of Rehaan Rithwan for 2027: studies, thesis, exchange semester, work and personal projects.", "Ziele und Pläne von Rehaan Rithwan für 2027: Studium, Masterarbeit, Austauschsemester, Beruf und persönliche Projekte.")
+      }
+    },
+
+    hero: {
+      kicker: T("AI-ready IT professional in the making", "Auf dem Weg zum KI-orientierten IT-Profi"),
+      headline: T("Management and Information Technology | IT Operations | Automation | Business Process Management", "Management und Informationstechnologie | IT-Betrieb | Automatisierung | Geschäftsprozessmanagement"),
+      intro: T("Master's student and former IT administrator. I connect practical IT operations with business process management, automation and AI.", "Masterstudent und ehemaliger IT-Administrator. Ich verbinde praktischen IT-Betrieb mit Geschäftsprozessmanagement, Automatisierung und KI."),
+      typed: [
+        T("IT operations", "IT-Betrieb"),
+        T("Python automation", "Python-Automatisierung"),
+        T("Business process management", "Geschäftsprozessmanagement"),
+        T("Process mining and AI", "Process Mining und KI")
+      ]
+    },
+
+    about: {
+      paragraphs: [
+        T("I am a master's student in Management and Information Technology at Westsächsische Hochschule Zwickau and live in Chemnitz. Before my master's degree I worked as an IT administrator in India, where I automated recurring tasks with Python and administered Linux and Windows servers.",
+          "Ich studiere Management und Informationstechnologie (M.Sc.) an der Westsächsischen Hochschule Zwickau und lebe in Chemnitz. Vor dem Master arbeitete ich als IT-Administrator in Indien, wo ich wiederkehrende Aufgaben mit Python automatisierte und Linux- und Windows-Server betreute."),
+        T("Today I connect that practical background with business process management, process mining and AI-supported automation. I am looking for a Werkstudent position in IT operations, automation or process management in Germany.",
+          "Heute verbinde ich diesen praktischen Hintergrund mit Geschäftsprozessmanagement, Process Mining und KI-gestützter Automatisierung. Ich suche eine Werkstudentenstelle im IT-Betrieb, in der Automatisierung oder im Prozessmanagement in Deutschland.")
+      ],
+      /* REVIEW: proposed personality description - confirm or edit */
+      personality: [
+        { title: T("Precise", "Präzise"), text: T("I check details and prefer clear, concrete wording.", "Ich prüfe Details und bevorzuge klare, konkrete Formulierungen.") },
+        { title: T("Direct", "Direkt"), text: T("I like short, honest communication and clear priorities.", "Ich schätze kurze, ehrliche Kommunikation und klare Prioritäten.") },
+        { title: T("Systematic", "Systematisch"), text: T("I break problems into steps and look for what can be made repeatable.", "Ich zerlege Probleme in Schritte und suche nach dem, was sich wiederholbar machen lässt.") },
+        { title: T("Curious about systems", "Neugierig auf Systeme"), text: T("I want to understand how technology, processes and people fit together.", "Ich möchte verstehen, wie Technik, Prozesse und Menschen zusammenwirken.") },
+        { title: T("Service-minded", "Hilfsbereit"), text: T("I am interested in volunteering and in work that benefits others.", "Ich interessiere mich für ehrenamtliches Engagement und für Arbeit, die anderen nützt.") }
+      ]
+    },
+
+    quotes: [
+      { id: "q1",
+        text: T("What stands in the way becomes the way.", "Was im Weg steht, wird zum Weg."),
+        author: "Marcus Aurelius", work: "Meditations 5.20",
+        note: T("Paraphrase of the passage, not a literal translation.", "Sinngemäße Wiedergabe der Stelle, keine wörtliche Übersetzung."),
+        example: T("Studying in Germany means working in a second language. I keep improving my German, currently at level B1.", "Ein Studium in Deutschland bedeutet, in einer Fremdsprache zu arbeiten. Ich verbessere mein Deutsch laufend, derzeit auf Niveau B1.") },
+      { id: "q2",
+        text: T("Waste no more time arguing about what a good man should be. Be one.", "Verschwende keine Zeit mehr mit Streit darüber, wie ein guter Mensch sein soll. Sei es."),
+        author: "Marcus Aurelius", work: "Meditations 10.16",
+        note: T("Common English rendering of the passage.", "Gängige englische Fassung der Stelle; deutsche Fassung: eigene Übersetzung."),
+        example: T("In IT administration I focused on doing recurring work reliably: Python scripts for access control, backups and error logging.", "In der IT-Administration kam es mir darauf an, wiederkehrende Arbeit zuverlässig zu erledigen: Python-Skripte für Zugriffskontrolle, Backups und Fehlerprotokollierung.") },
+      { id: "q3",
+        text: T("It is not that we have a short time to live, but that we waste a lot of it.", "Nicht dass wir wenig Zeit hätten, ist das Problem, sondern dass wir viel davon verschwenden."),
+        author: "Seneca", work: "On the Shortness of Life 1.3",
+        note: T("Common English translation of the passage.", "Gängige englische Übersetzung der Stelle; deutsche Fassung: eigene Übersetzung."),
+        example: T("Automation was my answer to wasted time: I estimate that my scripts reduced administrative effort by about 30% (personal estimate).", "Automatisierung war meine Antwort auf verschwendete Zeit: Ich schätze, dass meine Skripte den Verwaltungsaufwand um etwa 30 % senkten (persönliche Schätzung).") }
+    ],
+
+    principles: [
+      { title: T("Discipline", "Disziplin"), text: T("I value repeatable work. In my IT administration role I scripted recurring tasks such as access control, backups and error logging in Python.", "Ich schätze wiederholbare Arbeit. In meiner Rolle als IT-Administrator habe ich wiederkehrende Aufgaben wie Zugriffskontrolle, Backups und Fehlerprotokollierung mit Python automatisiert.") },
+      { title: T("Clarity", "Klarheit"), text: T("I want processes to be understandable. My master's thesis preparation focuses on business process patterns.", "Ich möchte, dass Prozesse verständlich sind. Die Vorbereitung meiner Masterarbeit beschäftigt sich mit Geschäftsprozessmustern.") },
+      { title: T("Service", "Dienst"), text: T("I want technology to take routine effort off people. My automation work aimed at reducing administrative effort.", "Technik soll Menschen Routinearbeit abnehmen. Meine Automatisierungsarbeit zielte darauf, den Verwaltungsaufwand zu senken.") },
+      { title: T("Steady improvement", "Stetige Verbesserung"), text: T("I keep building on what I know: from IT administration to a master's degree in management and IT, with a partner semester planned and German study ongoing.", "Ich baue laufend auf meinem Wissen auf: von der IT-Administration zum Master in Management und IT, mit geplantem Partnersemester und fortlaufendem Deutschlernen.") }
+    ],
+
+    education: [
+      { id: "whz", kind: "college",
+        period: T("Sep 2025 - Sep 2027 (expected)", "Sep 2025 - Sep 2027 (voraussichtlich)"),
+        title: T("M.Sc. Management and Information Technology", "M.Sc. Management und Informationstechnologie"),
+        org: "Westsächsische Hochschule Zwickau (WHZ), Germany",
+        status: T("In progress", "Laufend"),
+        points: [
+          T("45 ECTS completed as of 3 December 2026.", "45 ECTS abgeschlossen (Stand 3. Dezember 2026)."),
+          T("Double-degree programme with a partner semester in Georgia.", "Doppelabschluss-Programm mit einem Partnersemester in Georgien."),
+          T("Master's thesis in preparation, supervised by Prof. Ralf Laue.", "Masterarbeit in Vorbereitung, betreut von Prof. Ralf Laue.")
+        ] },
+      { id: "ibsu", kind: "college",
+        period: T("Feb - Jul 2027 (planned)", "Feb - Jul 2027 (geplant)"),
+        title: T("Partner semester (double-degree programme)", "Partnersemester (Doppelabschluss-Programm)"),
+        org: "International Black Sea University (IBSU), Tbilisi, Georgia",
+        status: T("Planned", "Geplant"),
+        points: [
+          T("Planned stay from February to July 2027; exact dates still to be confirmed.", "Geplanter Aufenthalt von Februar bis Juli 2027; genaue Termine stehen noch aus."),
+          T("Part of the double-degree programme with WHZ.", "Teil des Doppelabschluss-Programms mit der WHZ.")
+        ] },
+      { id: "chitkara", kind: "college",
+        period: T("2019 - 2023", "2019 - 2023"),
+        title: T("B.Tech. Information Technology", "B.Tech. Informationstechnologie"),
+        org: "Chitkara University, India",
+        status: T("Completed", "Abgeschlossen"),
+        points: [
+          T("Capstone project: IT infrastructure automation using Python, virtual servers, MySQL and PostgreSQL.", "Abschlussprojekt: Automatisierung von IT-Infrastruktur mit Python, virtuellen Servern, MySQL und PostgreSQL.")
+        ] }
+    ],
+
+    grades: [
+      { module: T("Change Management", "Change Management"), grade: "1.3" },
+      { module: T("Business Information Systems", "Betriebliche Informationssysteme"), grade: "2.0" },
+      { module: T("Risk Management", "Risikomanagement"), grade: "2.0" },
+      { module: T("Applied Programming", "Angewandte Programmierung"), grade: "2.3" },
+      { module: T("Language and Research", "Sprache und Forschung"), grade: "2.3" }
+    ],
+
+    timeline: [
+      { when: "2019", title: T("Start of B.Tech. Information Technology", "Beginn B.Tech. Informationstechnologie"), org: "Chitkara University", kind: "college", state: "done" },
+      { when: "2023", title: T("B.Tech. completed, capstone on infrastructure automation", "B.Tech. abgeschlossen, Abschlussprojekt zur Infrastruktur-Automatisierung"), org: "Chitkara University", kind: "college", state: "done" },
+      { when: "Aug 2023 - Dec 2024", title: T("IT Administrator", "IT-Administrator"), org: "Health & Happiness, Gurugram", kind: "work", state: "done", link: "work.html" },
+      { when: "Sep 2025", title: T("Start of M.Sc. Management and Information Technology", "Beginn M.Sc. Management und Informationstechnologie"), org: "WHZ Zwickau", kind: "college", state: "done", link: "education.html" },
+      { when: "Dec 2026", title: T("45 ECTS completed", "45 ECTS abgeschlossen"), org: "WHZ Zwickau", kind: "college", state: "done" },
+      { when: "Feb - Jul 2027", title: T("Partner semester (planned)", "Partnersemester (geplant)"), org: "IBSU Tbilisi", kind: "college", state: "planned", link: "education.html" },
+      { when: "2027", title: T("Master's thesis (in preparation)", "Masterarbeit (in Vorbereitung)"), org: "WHZ Zwickau", kind: "college", state: "planned" },
+      { when: "Sep 2027", title: T("Expected completion of the master's degree", "Voraussichtlicher Masterabschluss"), org: "WHZ Zwickau", kind: "college", state: "planned" }
+    ],
+
+    internships: [
+      { id: "gs", period: T("Dates not listed on this site", "Zeitraum auf dieser Seite nicht angegeben"),
+        title: T("Digital Marketing Intern", "Praktikant Digitales Marketing"),
+        org: "GS Auto International",
+        points: [
+          T("Evaluated AI tools.", "Bewertung von KI-Werkzeugen."),
+          T("Carried out market analysis.", "Durchführung von Marktanalysen.")
+        ],
+        relevance: T("This was my first practical contact with AI tools in a business setting; it informs my interest in AI-supported automation.", "Das war mein erster praktischer Kontakt mit KI-Werkzeugen im Geschäftsumfeld; er prägt mein Interesse an KI-gestützter Automatisierung.") }
+    ],
+
+    work: [
+      { id: "hh", period: T("Aug 2023 - Dec 2024", "Aug 2023 - Dez 2024"),
+        title: T("IT Administrator", "IT-Administrator"),
+        org: "Health & Happiness, Gurugram, India",
+        points: [
+          T("Python automation for access control.", "Python-Automatisierung für die Zugriffskontrolle."),
+          T("Automation of backup processes.", "Automatisierung von Backup-Prozessen."),
+          T("Error logging.", "Fehlerprotokollierung."),
+          T("Linux and Windows server administration.", "Administration von Linux- und Windows-Servern."),
+          T("SQL database management.", "Verwaltung von SQL-Datenbanken.")
+        ],
+        outcome: T("Approximately 30% reduction in administrative effort (my personal estimate).", "Etwa 30 % weniger Verwaltungsaufwand (meine persönliche Schätzung).") }
+    ],
+
+    skills: [
+      { cat: "programming", label: T("Programming", "Programmierung"), items: [
+        { name: "Python", use: T("Access-control, backup and error-logging scripts as IT Administrator; Bachelor's capstone; module Applied Programming (2.3).", "Skripte für Zugriffskontrolle, Backups und Fehlerprotokollierung als IT-Administrator; Bachelor-Abschlussprojekt; Modul Angewandte Programmierung (2,3).") },
+        { name: "SQL", use: T("SQL database management as IT Administrator; MySQL and PostgreSQL in the Bachelor's capstone.", "Verwaltung von SQL-Datenbanken als IT-Administrator; MySQL und PostgreSQL im Bachelor-Abschlussprojekt.") },
+        { name: "Java", use: T("Listed skill; no project example on this site yet.", "Aufgeführte Fähigkeit; bisher kein Projektbeispiel auf dieser Seite.") },
+        { name: "HTML/CSS", use: T("Listed skill; this portfolio is written in plain HTML, CSS and JavaScript.", "Aufgeführte Fähigkeit; dieses Portfolio ist in reinem HTML, CSS und JavaScript geschrieben.") },
+        { name: "VBA", use: T("Listed skill; no project example on this site yet.", "Aufgeführte Fähigkeit; bisher kein Projektbeispiel auf dieser Seite.") }
+      ] },
+      { cat: "databases", label: T("Databases", "Datenbanken"), items: [
+        { name: "MySQL", use: T("Used in the Bachelor's capstone on infrastructure automation.", "Eingesetzt im Bachelor-Abschlussprojekt zur Infrastruktur-Automatisierung.") },
+        { name: "PostgreSQL", use: T("Used in the Bachelor's capstone on infrastructure automation.", "Eingesetzt im Bachelor-Abschlussprojekt zur Infrastruktur-Automatisierung.") },
+        { name: "MongoDB", use: T("Listed skill; no project example on this site yet.", "Aufgeführte Fähigkeit; bisher kein Projektbeispiel auf dieser Seite.") }
+      ] },
+      { cat: "infrastructure", label: T("Infrastructure", "Infrastruktur"), items: [
+        { name: "Linux", use: T("Server administration as IT Administrator.", "Serveradministration als IT-Administrator.") },
+        { name: "Ubuntu", use: T("Listed skill; Linux administration experience is described under Work experience.", "Aufgeführte Fähigkeit; Linux-Erfahrung siehe Berufserfahrung.") },
+        { name: "CentOS", use: T("Listed skill; Linux administration experience is described under Work experience.", "Aufgeführte Fähigkeit; Linux-Erfahrung siehe Berufserfahrung.") },
+        { name: "Windows Server", use: T("Server administration as IT Administrator.", "Serveradministration als IT-Administrator.") }
+      ] },
+      { cat: "tools", label: T("Tools and methods", "Werkzeuge und Methoden"), items: [
+        { name: "Git", use: T("Listed skill; used for this portfolio's version control on GitHub.", "Aufgeführte Fähigkeit; Versionsverwaltung dieses Portfolios auf GitHub.") },
+        { name: "REST APIs", use: T("Listed skill; no project example on this site yet.", "Aufgeführte Fähigkeit; bisher kein Projektbeispiel auf dieser Seite.") },
+        { name: "KNIME", use: T("Listed skill; no project example on this site yet.", "Aufgeführte Fähigkeit; bisher kein Projektbeispiel auf dieser Seite.") },
+        { name: "BPMN", use: T("Process modelling notation central to my master's studies and thesis topic.", "Prozessmodellierungs-Notation, zentral für Studium und Thema der Masterarbeit.") }
+      ] },
+      { cat: "academic", label: T("Academic and management interests", "Akademische und Management-Interessen"), items: [
+        { name: T("Business process management", "Geschäftsprozessmanagement"), use: T("Master's studies and thesis topic (BPM pattern collection).", "Masterstudium und Thema der Masterarbeit (BPM-Mustersammlung).") },
+        { name: T("Change management", "Change Management"), use: T("Module grade 1.3.", "Modulnote 1,3.") },
+        { name: T("Risk management", "Risikomanagement"), use: T("Module grade 2.0.", "Modulnote 2,0.") },
+        { name: T("Business information systems", "Betriebliche Informationssysteme"), use: T("Module grade 2.0.", "Modulnote 2,0.") },
+        { name: "Process mining", use: T("Area of interest and future direction.", "Interessengebiet und künftige Richtung.") },
+        { name: T("Artificial intelligence and automation", "Künstliche Intelligenz und Automatisierung"), use: T("Evaluated AI tools during my internship; automation experience from IT administration.", "KI-Werkzeuge im Praktikum bewertet; Automatisierungserfahrung aus der IT-Administration.") }
+      ] }
+    ],
+
+    flow: [
+      { name: T("Observe", "Beobachten"), text: T("Understand how work really flows: process discovery and, later, process mining.", "Verstehen, wie Arbeit wirklich fließt: Prozessentdeckung und später Process Mining.") },
+      { name: T("Model", "Modellieren"), text: T("Describe the process clearly with BPMN and reusable process patterns.", "Den Prozess mit BPMN und wiederverwendbaren Prozessmustern klar beschreiben.") },
+      { name: T("Automate", "Automatisieren"), text: T("Remove repeatable manual steps with Python and workflows, and with AI where it helps.", "Wiederholbare manuelle Schritte mit Python und Workflows entfernen, und mit KI, wo sie hilft.") },
+      { name: T("Improve", "Verbessern"), text: T("Measure, review and refine, including the change management side.", "Messen, prüfen und verfeinern, einschließlich der Change-Management-Seite.") }
+    ],
+
+    projects: {
+      capstone: {
+        title: T("Bachelor's capstone", "Bachelor-Abschlussprojekt"),
+        meta: T("Chitkara University, B.Tech. Information Technology, 2019 - 2023", "Chitkara University, B.Tech. Informationstechnologie, 2019 - 2023"),
+        text: T("IT infrastructure automation using Python, virtual servers, MySQL and PostgreSQL.", "Automatisierung von IT-Infrastruktur mit Python, virtuellen Servern, MySQL und PostgreSQL.")
+      },
+      thesis: {
+        title: T("Master's thesis (in preparation)", "Masterarbeit (in Vorbereitung)"),
+        meta: T("WHZ Zwickau, supervisor Prof. Ralf Laue", "WHZ Zwickau, Betreuer Prof. Ralf Laue"),
+        text: T("Planned topic: extension of the BPM pattern collection at bpmpatterns.org. The work is in preparation; there are no research results or publications yet.", "Geplantes Thema: Erweiterung der BPM-Mustersammlung auf bpmpatterns.org. Die Arbeit ist in Vorbereitung; es gibt noch keine Forschungsergebnisse oder Veröffentlichungen."),
+        url: "https://bpmpatterns.org/",
+        link: T("Visit bpmpatterns.org", "bpmpatterns.org besuchen")
+      }
+    },
+
+    direction: {
+      statement: T("Explore the intersection of business process management, process mining, automation and artificial intelligence.", "Die Schnittstelle von Geschäftsprozessmanagement, Process Mining, Automatisierung und künstlicher Intelligenz erkunden."),
+      shortTerm: T("Secure a Werkstudent position in IT operations, automation or process management in Germany.", "Eine Werkstudentenstelle im IT-Betrieb, in der Automatisierung oder im Prozessmanagement in Deutschland finden."),
+      mediumTerm: T("[Editable placeholder: medium-term goal, to be written by the site owner]", "[Bearbeitbarer Platzhalter: mittelfristiges Ziel, vom Seiteninhaber zu ergänzen]"),
+      longTerm: T("[Editable placeholder: long-term goal, to be written by the site owner]", "[Bearbeitbarer Platzhalter: langfristiges Ziel, vom Seiteninhaber zu ergänzen]")
+    },
+
+    /* REVIEW: venture wording is deliberately general; confirm before sharing widely */
+    venture: [
+      { title: T("Technology company (in formation)", "Technologieunternehmen (in Gründung)"),
+        text: T("I am working on founding a company in Chemnitz together with partners. Details will follow once the formation is complete.", "Ich arbeite mit Partnern an der Gründung eines Unternehmens in Chemnitz. Details folgen nach Abschluss der Gründung."),
+        status: T("In progress", "In Arbeit") },
+      { title: T("Apple orchard in India", "Apfelplantage in Indien"),
+        text: T("An agricultural project in early planning: choosing suitable varieties and rootstocks for the site and exploring planting material from Europe.", "Ein landwirtschaftliches Projekt in früher Planung: Auswahl geeigneter Sorten und Unterlagen für den Standort und Prüfung von Pflanzmaterial aus Europa."),
+        status: T("Early planning", "Frühe Planung") },
+      { title: T("Volunteering", "Ehrenamt"),
+        text: T("I want to contribute to society through volunteer work alongside my studies and career.", "Ich möchte neben Studium und Beruf durch ehrenamtliche Arbeit zur Gesellschaft beitragen."),
+        status: T("Interest", "Interesse") }
+    ],
+
+    /* REVIEW: proposed list, confirm and extend. Items 7-8 are placeholders. */
+    bucket: [
+      { id: "b1", text: T("Sign a Werkstudent contract in IT operations, automation or process management.", "Einen Werkstudentenvertrag im IT-Betrieb, in der Automatisierung oder im Prozessmanagement unterschreiben."), status: T("Active search", "Aktive Suche") },
+      { id: "b2", text: T("Complete the partner semester at IBSU in Tbilisi (February - July 2027).", "Das Partnersemester an der IBSU in Tiflis abschließen (Februar - Juli 2027)."), status: T("Planned", "Geplant") },
+      { id: "b3", text: T("Make solid progress on the master's thesis on the BPM pattern collection.", "Mit der Masterarbeit zur BPM-Mustersammlung gut vorankommen."), status: T("In preparation", "In Vorbereitung") },
+      { id: "b4", text: T("Improve my German beyond level B1.", "Mein Deutsch über das Niveau B1 hinaus verbessern."), status: T("Ongoing", "Laufend") },
+      { id: "b5", text: T("Build and publish one small IT automation or monitoring project on GitHub.", "Ein kleines IT-Automatisierungs- oder Monitoring-Projekt auf GitHub aufbauen und veröffentlichen."), status: T("Idea", "Idee") },
+      { id: "b6", text: T("Complete the formation of my company in Chemnitz.", "Die Gründung meines Unternehmens in Chemnitz abschließen."), status: T("In progress", "In Arbeit") },
+      { id: "b7", text: T("[Editable placeholder: add a personal goal]", "[Bearbeitbarer Platzhalter: persönliches Ziel ergänzen]"), status: T("Placeholder", "Platzhalter"), placeholder: true },
+      { id: "b8", text: T("[Editable placeholder: add a personal goal]", "[Bearbeitbarer Platzhalter: persönliches Ziel ergänzen]"), status: T("Placeholder", "Platzhalter"), placeholder: true }
+    ],
+
+    languages: [
+      { name: T("English", "Englisch"), level: "B2" },
+      { name: T("German", "Deutsch"), level: "B1" },
+      { name: T("Hindi", "Hindi"), level: "native" }
+    ],
+
+    contact: {
+      linkedin: "https://www.linkedin.com/in/rehaan-rithwan/",
+      github: "https://github.com/10rehaanrithwan-byte",
+      email: ""
+    }
+  };
+})();
