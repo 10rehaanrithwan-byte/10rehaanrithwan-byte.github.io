@@ -415,6 +415,8 @@
       h("div", null, h("dt", { text: "GitHub" }), h("dd", null, extLink(P.contact.github, "github.com/10rehaanrithwan-byte"))),
       h("div", { class: P.contact.email ? "" : "placeholder" }, h("dt", { text: ui("emailLabel") }), h("dd", null, P.contact.email ? h("a", { href: "mailto:" + P.contact.email, text: P.contact.email }) : ui("emailPlaceholder")))
     ];
+    if (P.contact.phone) rows.push(h("div", null, h("dt", { text: T2("Phone", "Telefon") }), h("dd", null, h("a", { href: "tel:" + P.contact.phone.replace(/\s/g, ""), text: P.contact.phone }))));
+    if (P.contact.location) rows.push(h("div", null, h("dt", { text: T2("Location", "Standort") }), h("dd", { text: P.contact.location })));
     s.append(h("dl", { class: "contact-list" }, rows));
     return s;
   }

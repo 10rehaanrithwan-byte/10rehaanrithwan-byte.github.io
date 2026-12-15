@@ -54,7 +54,7 @@
       placeholder: T("Editable placeholder", "Bearbeitbarer Platzhalter"),
       languagesTitle: T("Languages", "Sprachen"),
       contactTitle: T("Contact and LinkedIn", "Kontakt und LinkedIn"),
-      contactNote: T("No contact form and no tracking. Use LinkedIn to reach me.", "Kein Kontaktformular und kein Tracking. Am besten erreichen Sie mich über LinkedIn."),
+      contactNote: T("No contact form and no tracking. Reach me by email, phone or LinkedIn.", "Kein Kontaktformular und kein Tracking. Sie erreichen mich per E-Mail, Telefon oder LinkedIn."),
       emailLabel: T("Email", "E-Mail"),
       emailPlaceholder: T("[Email address to be added by the site owner]", "[E-Mail-Adresse wird vom Seiteninhaber ergänzt]"),
       bucketIntro: T("Plans for 2027. Tick items off; your ticks are stored only in your own browser.", "Pläne für 2027. Punkte können abgehakt werden; die Häkchen bleiben nur in Ihrem eigenen Browser."),
@@ -324,7 +324,9 @@
     contact: {
       linkedin: "https://www.linkedin.com/in/rehaan-rithwan/",
       github: "https://github.com/10rehaanrithwan-byte",
-      email: ""
+      email: "rehaan.rithwan.p38@whz.de",
+      phone: "+49 179 1692749",
+      location: "Chemnitz, Germany"
     }
   };
 })();
