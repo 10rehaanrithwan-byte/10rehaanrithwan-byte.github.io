@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operations Lab · Rehaan Rithwan</title>
+<meta name="description" content="Interactive IT operations and process automation projects by Rehaan Rithwan. Compare response targets and inspect the Python and SQL behind the numbers.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e31;--mint:#b6f2cf;--paper:#f4f6f1;--rule:#d6ded8;--green:#107562;--rust:#ac462c}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main,nav,footer{max-width:1080px;margin:auto;padding:0 5%}
+nav,footer,.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--green)}
+nav,footer{padding-block:26px;font-size:14px}
+header{margin:4vh 0 32px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2.9rem,8vw,5.6rem);letter-spacing:-.07em;line-height:1.04;margin-bottom:16px}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;letter-spacing:-.045em;margin:10px 0}
+header p,.explain{max-width:66ch;color:#495f5d}
+small,label,th{font:600 .76rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.065em}
+small{color:var(--green)}
+#projects{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+#projects a,.download{font-size:14px;font-weight:600;display:inline-block;text-decoration:none;padding:10px 16px;border:1px solid #9db3aa;border-radius:28px}
+#projects a:hover,.download:hover{background:var(--mint);color:var(--ink)}
+#projects a:first-child{background:var(--ink);color:white}
+section{background:white;border:1px solid var(--rule);border-radius:24px;padding:clamp(16px,3.8vw,40px)}
+form{margin:22px 0 16px;display:flex;gap:12px;flex-wrap:wrap}
+label{display:grid;gap:6px;flex:1}
+select,button{background:white;color:var(--ink);border:1px solid #9db3aa;border-radius:9px;padding:11px;font:600 1rem system-ui;cursor:pointer}
+button{align-self:end;background:var(--paper)}
+:focus-visible{outline:3px solid #3263cb;outline-offset:3px}
+#metrics{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:16px;border-radius:14px;padding:24px;color:white;background:var(--ink)}
+#metrics strong{display:block;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.04em;line-height:1.25;font-variant-numeric:tabular-nums}
+#rate{color:var(--mint)}
+#metrics span{font-size:.875rem}
+#insight{margin:16px 0 24px;font-weight:550}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid var(--rule);padding:12px 0}
+th:first-child,td:first-child{text-align:left}
+.bar{display:flex;width:100%;height:13px;border-radius:4px;overflow:hidden;background:#e6ebe7}
+.bar i{background:var(--green)}.bar b{background:var(--rust)}
+.track{width:38%;padding-inline:12px}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:.81rem;margin-bottom:6px}
+.key span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--green);border-radius:3px}
+.key span+span:before{background:var(--rust)}
+details{margin-top:20px}
+summary{font-weight:650;cursor:pointer}
+details p,.note{margin:12px 0;color:#465e58;font-size:.93rem}
+pre{background:var(--paper);padding:16px;overflow:auto;border-radius:12px;line-height:1.6}
+@media(max-width:680px){#metrics{grid-template-columns:1fr 1fr;padding:18px}form{display:grid;grid-template-columns:1fr 1fr}select{width:100%}form button{grid-column:span 2;font-size:.9rem}.track{width:24%;padding-inline:6px}th,td{font-size:.78rem;letter-spacing:0}th{font-size:.68rem}nav{gap:4px}}
+@media(max-width:420px){.track{display:none}label{min-width:0}select{font-size:.92rem}}
+</style>
+</head>
+<body>
+<nav><a href="../">← Rehaan Rithwan</a><a href="https://github.com/10rehaanrithwan-byte/10rehaanrithwan-byte.github.io/tree/main/demos">GitHub source ↗</a></nav>
+<main>
+<header>
+<h1>Operations Lab</h1>
+<p>Explore how a service desk works. Change a rule, inspect the outcome and check the logic against synthetic data.</p>
+<div id="projects" aria-label="Projects">
+<a href="#sla">01 · Response times</a>
+<!-- Add links to published projects here. -->
+<a href="../triage.html">Ticket triage ↗</a>
+</div>
+</header>
+<section id="sla">
+<small>01 / Service analytics &nbsp; · &nbsp; Python + SQLite</small>
+<h2>First response dashboard</h2>
+<p class="explain">Which support team misses the most deadlines? Compare the same 18 tickets against different service level agreement (SLA) targets.</p>
+<form>
+<label>Team<select id="team"><option>All</option><option>Apps</option><option>Desktop</option><option>Network</option></select></label>
+<label>Target<select id="target"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></label>
+<button type="reset">Reset</button>
+</form>
+<div aria-live="polite">
+<div id="metrics">
+<div><strong id="rate"></strong><span>Within target</span></div>
+<div><strong id="met"></strong><span>On time</span></div>
+<div><strong id="late"></strong><span>Late</span></div>
+<div><strong id="pending"></strong><span>Pending</span></div>
+</div>
+<p id="insight"></p>
+</div>
+<div class="key"><span>On time</span><span>Late</span></div>
+<table aria-label="Answered tickets by team">
+<thead><tr><th>Team</th><th class="track">Answered mix</th><th>Met</th><th>Late</th><th>Rate</th></tr></thead>
+<tbody id="breakdown"></tbody>
+</table>
+<p class="note">Each bar covers answered tickets only. An answer at the deadline counts as on time. Pending tickets have no recorded response yet, so their deadline status is unknown.</p>
+<details><summary>Inspect the tickets</summary>
+<table aria-label="Ticket data"><thead><tr><th>ID</th><th>Team</th><th>Minutes</th><th>Status</th></tr></thead><tbody id="data"></tbody></table>
+</details>
+<details><summary>Reproduce the analysis in Python and SQL</summary>
+<p>The browser calculates the results in JavaScript. The downloadable Python script uses the same sample and a parameterized SQLite query. It runs locally with the Python standard library.</p>
+<a class="download" download="sla.py" id="download">Download sla.py ↓</a>
+<pre id="command"></pre>
+<pre id="query"></pre>
+<p>Try a 30-minute target for Network. Four of five answers met the deadline, including ticket T04 at exactly 30 minutes. T13 is still pending.</p>
+</details>
+<noscript>Enable JavaScript to calculate results.</noscript>
+</section>
+</main>
+<footer><span>Rehaan Rithwan · IT operations</span><a href="https://www.linkedin.com/in/rehaan-rithwan/">LinkedIn ↗</a></footer>
+<script>
+const tickets = [["T01", "Network", 8], ["T02", "Desktop", 13], ["T03", "Apps", 52], ["T04", "Network", 30], ["T05", "Desktop", 19], ["T06", "Apps", 14], ["T07", "Network", 41], ["T08", "Desktop", null], ["T09", "Apps", 65], ["T10", "Network", 11], ["T11", "Desktop", 27], ["T12", "Apps", 33], ["T13", "Network", null], ["T14", "Desktop", 44], ["T15", "Apps", 18], ["T16", "Network", 21], ["T17", "Desktop", 12], ["T18", "Apps", 7]];
+const pythonSource = "\"\"\"01 \u00b7 First response SLA. Run: python sla.py [--team Network] [--target 30]\"\"\"\nimport argparse\nimport sqlite3\n\n# Synthetic first response times in minutes. None means still awaiting response.\nTICKETS = [\n    (\"T01\", \"Network\", 8), (\"T02\", \"Desktop\", 13), (\"T03\", \"Apps\", 52),\n    (\"T04\", \"Network\", 30), (\"T05\", \"Desktop\", 19), (\"T06\", \"Apps\", 14),\n    (\"T07\", \"Network\", 41), (\"T08\", \"Desktop\", None), (\"T09\", \"Apps\", 65),\n    (\"T10\", \"Network\", 11), (\"T11\", \"Desktop\", 27), (\"T12\", \"Apps\", 33),\n    (\"T13\", \"Network\", None), (\"T14\", \"Desktop\", 44), (\"T15\", \"Apps\", 18),\n    (\"T16\", \"Network\", 21), (\"T17\", \"Desktop\", 12), (\"T18\", \"Apps\", 7),\n]\n\nSQL = \"\"\"\nSELECT team,\n       COUNT(minutes) AS answered,\n       COUNT(*) - COUNT(minutes) AS pending,\n       SUM(CASE WHEN minutes <= :target THEN 1 ELSE 0 END) AS on_time,\n       SUM(CASE WHEN minutes > :target THEN 1 ELSE 0 END) AS late,\n       ROUND(100.0 * SUM(CASE WHEN minutes <= :target THEN 1 ELSE 0 END)\n             / NULLIF(COUNT(minutes), 0), 1) AS compliance_pct\nFROM tickets\nWHERE (:team = 'All' OR team = :team)\nGROUP BY team\nORDER BY late DESC, team\n\"\"\"\n\n\ndef report(tickets=TICKETS, target=30, team=\"All\"):\n    \"\"\"Use elapsed minutes, not business hours. An exact tie meets the target.\"\"\"\n    if target <= 0:\n        raise ValueError(\"Target must be positive\")\n    db = sqlite3.connect(\":memory:\")\n    db.row_factory = sqlite3.Row\n    try:\n        db.execute(\"\"\"CREATE TABLE tickets(\n            id TEXT PRIMARY KEY, team TEXT NOT NULL,\n            minutes INTEGER CHECK(minutes >= 0))\"\"\")\n        db.executemany(\"INSERT INTO tickets VALUES (?, ?, ?)\", tickets)\n        return [dict(row) for row in db.execute(SQL, {\"team\": team, \"target\": target})]\n    finally:\n        db.close()\n\n\nif __name__ == \"__main__\":\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--target\", type=int, default=30)\n    parser.add_argument(\"--team\", choices=[\"All\", \"Network\", \"Desktop\", \"Apps\"], default=\"All\")\n    args = parser.parse_args()\n    for result in report(target=args.target, team=args.team):\n        print(result)\n";
+const get = id => document.getElementById(id);
+get('download').href = URL.createObjectURL(new Blob([pythonSource], {type:'text/plain'}));
+get('query').textContent = pythonSource.split('"""')[3].trim();
+function summarize(rows, target) {
+  const answered = rows.filter(row => row[2] !== null);
+  const met = answered.filter(row => row[2] <= target).length;
+  return {met, late:answered.length-met, pending:rows.length-answered.length,
+          rate:answered.length ? 100*met/answered.length : null};
+}
+const percent = n => n === null ? '—' : Number(n.toFixed(1)) + '%';
+function render() {
+  const target = Number(get('target').value);
+  const team = get('team').value;
+  const rows = tickets.filter(row => team === 'All' || team === row[1]);
+  const total = summarize(rows, target);
+  for (const key of ['met','late','pending']) get(key).textContent = total[key];
+  get('rate').textContent = percent(total.rate);
+  const groups = Array.from(new Set(rows.map(row => row[1])), name => ({
+    name, ...summarize(rows.filter(row => row[1] === name), target)
+  })).sort((a,b) => b.late - a.late || a.name.localeCompare(b.name));
+  const top = groups.filter(g => g.late === groups[0].late);
+  get('insight').textContent = total.late === 0
+    ? 'All answered tickets met this target. Check pending tickets separately.'
+    : top.length === 1
+      ? top[0].name + ' accounts for ' + top[0].late + ' of ' + total.late + ' late responses in this view.'
+      : top.map(g => g.name).join(' and ') + ' tie at ' + top[0].late + ' late responses each.';
+  get('breakdown').replaceChildren();
+  for (const g of groups) {
+    const row = get('breakdown').insertRow();
+    row.insertCell().textContent = g.name;
+    const cell = row.insertCell();
+    cell.className = 'track';
+    cell.innerHTML = '<div class="bar" aria-hidden="true"><i></i><b></b></div>';
+    cell.querySelector('i').style.width = g.rate + '%';
+    cell.querySelector('b').style.width = (100 - g.rate) + '%';
+    for (const value of [g.met,g.late,percent(g.rate)]) row.insertCell().textContent = value;
+  }
+  get('data').replaceChildren();
+  for (const [id,name,time] of rows) {
+    const row = get('data').insertRow();
+    const status = time === null ? 'Pending' : time <= target ? 'On time' : 'Late';
+    for (const value of [id,name,time ?? '—',status]) row.insertCell().textContent = value;
+  }
+  get('command').textContent = 'python sla.py --team ' + team + ' --target ' + target;
+}
+const form = document.querySelector('form');
+form.addEventListener('change', render);
+form.addEventListener('reset', () => setTimeout(render, 0));
+render();
+</script>
+</body>
+</html>
