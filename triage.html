@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket triage lab · Rehaan Rithwan</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:980px;padding:4vw;background:#f3f5ef;color:#14352f;font:16px/1.5 system-ui}
+nav,footer{display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap}
+a{color:inherit;text-underline-offset:4px}
+h1{font-size:clamp(36px,6vw,68px);letter-spacing:-.055em;line-height:1.04;margin:16px 0}
+header{margin:7vh 0 32px}
+small,caption{font:bold 12px monospace;letter-spacing:.1em;text-transform:uppercase}
+section{display:grid;grid-template-columns:1fr 1fr;border-radius:22px;overflow:hidden;background:white}
+form,article{padding:clamp(20px,4vw,40px)}
+label{display:block;font-weight:600;margin-bottom:18px}
+select,button{font:inherit;padding:12px;border:1px solid #bdcbc6;border-radius:9px;color:inherit;background:white}
+select{display:block;width:100%;margin-top:5px}
+button{cursor:pointer;background:#edf3ee;font-weight:600}
+article{background:#103c36;color:white}
+h2{font-size:32px;letter-spacing:-.035em;color:#d4fc86;margin:12px 0}
+table{width:100%;margin:28px 0;border-spacing:4px;text-align:center;font-size:14px}
+caption{text-align:left;margin-bottom:12px}
+td{padding:8px;background:#dfe9e1;border-radius:6px}
+td[aria-current]{background:#103c36;color:#d4fc86;font-weight:bold}
+th:first-child{text-align:left}
+footer{border-top:1px solid #bdcbc6;padding-top:18px;font-size:14px}
+@media(max-width:670px){section{grid-template-columns:1fr}table{font-size:12px}body{padding:6vw}}
+</style>
+<nav><a href="./">← Rehaan Rithwan</a><a href="https://github.com/10rehaanrithwan-byte/10rehaanrithwan-byte.github.io/blob/main/triage.html">View source ↗</a></nav>
+<header><small>IT operations / Demo 01</small>
+<h1>Ticket triage lab</h1>
+<p>Who should respond first? Change the scope or the workaround to test a service desk rule.</p></header>
+<main>
+<section>
+<form>
+<label>Service
+<select id="service"><option>VPN access</option><option>Business application</option><option>Laptop support</option></select></label>
+<label>Impact
+<select id="impact"><option>Entire company</option><option>One team</option><option>One person</option></select></label>
+<label>Urgency
+<select id="urgency"><option>Blocked</option><option>Workaround available</option><option>Can wait</option></select></label>
+<button type="reset">Reset example</button>
+</form>
+<article aria-live="polite">
+<small>Recommended priority</small>
+<h2 id="priority"></h2>
+<p id="reason"></p>
+<hr>
+<p>Route to <strong id="team"></strong></p>
+<p>First response within <strong id="target"></strong></p>
+<p id="action"></p>
+</article>
+</section>
+<table>
+<caption>Decision table · impact × urgency</caption>
+<thead><tr><th>Impact</th><th>Blocked</th><th>Workaround</th><th>Can wait</th></tr></thead>
+<tbody></tbody>
+</table>
+<p>These sample targets illustrate one possible policy. The service determines the team. Impact and urgency determine priority. All calculations run locally.</p>
+</main>
+<footer><span>Rehaan Rithwan · Process automation</span><a href="https://www.linkedin.com/in/rehaan-rithwan/">LinkedIn ↗</a></footer>
+<script>
+const matrix = [[1,2,3],[2,3,4],[3,4,4]];
+const groups = ['Network operations','Application support','Desktop support'];
+const levels = [
+  ['Critical','15 minutes','Start an incident call and assign a coordinator.'],
+  ['High','1 hour','Notify the service owner and schedule an update.'],
+  ['Normal','4 hours','Assign a technician and confirm the next step.'],
+  ['Low','1 business day','Queue for routine support.']
+];
+const find = id => document.getElementById(id);
+const form = document.querySelector('form');
+const rows = document.querySelector('tbody');
+function render() {
+  const impact = find('impact');
+  const urgency = find('urgency');
+  const i = impact.selectedIndex;
+  const j = urgency.selectedIndex;
+  const rank = matrix[i][j];
+  const [label, target, action] = levels[rank - 1];
+  find('priority').textContent = 'P' + rank + ' · ' + label;
+  find('reason').textContent = impact.value + ' / ' + urgency.value;
+  find('team').textContent = groups[find('service').selectedIndex];
+  find('target').textContent = target;
+  find('action').textContent = action;
+  rows.replaceChildren();
+  matrix.forEach((values, r) => {
+    const row = rows.insertRow();
+    const header = document.createElement('th');
+    header.scope = 'row';
+    header.textContent = impact.options[r].text;
+    row.append(header);
+    values.forEach((value, c) => {
+      const cell = row.insertCell();
+      cell.textContent = 'P' + value;
+      if (r === i && c === j) cell.setAttribute('aria-current', 'true');
+    });
+  });
+}
+form.addEventListener('change', render);
+form.addEventListener('reset', () => setTimeout(render, 0));
+render();
+</script>
+</html>
