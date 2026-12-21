@@ -234,6 +234,7 @@
           h("p", { class: "lead", text: tx(P.hero.intro) }),
           h("div", { class: "cta" },
             h("a", { class: "btn primary", href: "#journey", text: ui("cta1") }),
+            h("a", { class: "btn", href: "triage.html", text: lang === "de" ? "Ticket-Triage testen (EN)" : "Try ticket triage" }),
             h("a", { class: "btn", href: "#contact", text: ui("cta2") })),
           h("div", { class: "quote-wrap" }, prevBtn, quoteBox, nextBtn)),
         h("div", { class: "hero-art-wrap" }, art)));
