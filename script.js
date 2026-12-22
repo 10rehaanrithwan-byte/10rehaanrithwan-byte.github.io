@@ -272,7 +272,7 @@
     const ol = h("ol", { class: "timeline" });
     P.timeline.forEach((t) => {
       const body = h("div", { class: "tl-body" },
-        h("p", { class: "mono tl-when", text: t.when }),
+        h("p", { class: "mono tl-when", text: tx(t.when) }),
         h("h3", { text: tx(t.title) }),
         h("p", { class: "org", text: t.org }),
         t.link ? h("a", { class: "text-link", href: t.link, text: ui("explore") + " →" }) : null);
@@ -287,7 +287,7 @@
   function categoriesSection() {
     const s = section("experience", "04", ui("experienceTitle"));
     const cats = [
-      { href: "education.html", key: "colleges", n: P.education.length, text: T2("Three institutions: WHZ Zwickau, IBSU Tbilisi (planned) and Chitkara University.", "Drei Hochschulen: WHZ Zwickau, IBSU Tiflis (geplant) und Chitkara University.") },
+      { href: "education.html", key: "colleges", n: P.education.length, text: T2("Three institutions: WHZ Zwickau, IBSU Tbilisi (in progress) and Chitkara University.", "Drei Hochschulen: WHZ Zwickau, IBSU Tiflis (laufend) und Chitkara University.") },
       { href: "internships.html", key: "internships", n: P.internships.length, text: T2("Digital marketing and AI tool evaluation at GS Auto International.", "Digitales Marketing und Bewertung von KI-Werkzeugen bei GS Auto International.") },
       { href: "work.html", key: "work", n: P.work.length, text: T2("IT administration, Python automation and server management.", "IT-Administration, Python-Automatisierung und Serverbetrieb.") },
       { href: "bucket-list.html", key: "bucket", n: P.bucket.length, text: T2("What I plan to do and achieve in 2027.", "Was ich mir für 2027 vorgenommen habe.") }
