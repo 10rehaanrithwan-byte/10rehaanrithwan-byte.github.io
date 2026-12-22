@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process Mining · Operations Lab 03 · Rehaan Rithwan</title>
+<meta name="description" content="Wo warten IT-Anfragen? Prozesszeiten vergleichen, unvollständige Fälle erkennen und den Engpass in einer Simulation verschieben. Mit Python und synthetischen Daten.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e31;--green:#107562;--dark:#163b39;--paper:#f4f6f1;--mint:#b6f2cf;--line:#d6ded8;--rust:#a7442d}
+body{max-width:1080px;margin:auto;padding:0 5% 28px;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--green)}
+nav,footer{font-size:.9rem;padding-block:22px}
+small,.tag{font:600 .76rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.075em;color:var(--green)}
+header{margin:3vh 0 24px}h1,h2,p{margin:0}
+h1{font-size:clamp(2.4rem,5.6vw,4.4rem);line-height:1.04;letter-spacing:-.06em;margin:12px 0 24px;text-wrap:balance}
+h2{font-size:1.35rem;letter-spacing:-.035em;margin-bottom:8px}
+.intro{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center}
+.intro ul{padding-left:20px;margin-block:8px 12px}
+li{margin:6px 0}li::marker{color:var(--green)}
+.case{background:var(--dark);padding:24px;color:white;border-radius:20px}
+.case small{color:var(--mint)}
+.case strong{display:block;color:var(--mint);letter-spacing:-.045em;font-size:clamp(2rem,4vw,3rem);margin:8px 0;font-variant-numeric:tabular-nums}
+.case p{font-size:.92rem;color:#deeee7}
+section{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,32px)}
+#answer{background:#e5f4e9;padding:16px 18px;border-radius:14px;margin:18px 0 22px;display:grid;gap:3px}
+#answer strong{font-size:1.16rem;line-height:1.25}
+input{width:100%;accent-color:var(--green);cursor:pointer;margin:15px 0 20px;display:block}
+output{font-weight:bold;font-size:1.25rem;font-variant-numeric:tabular-nums}
+button,.download{font:600 .92rem system-ui;color:inherit;border:1px solid #9db3aa;border-radius:30px;background:white;padding:10px 15px;cursor:pointer;text-decoration:none}
+button:hover,.download:hover{background:var(--mint);color:var(--ink)}
+button[aria-pressed=true]{color:white;background:var(--dark)}
+:focus-visible{outline:3px solid #3263cb;outline-offset:3px}
+.controls{justify-content:flex-start;gap:8px}
+nav button{padding:7px 12px;font-size:.84rem}
+.track{height:12px;border-radius:4px;background:#edf2ee;margin:6px 0 17px;overflow:hidden}
+.track div{height:100%;background:var(--green)}.track .peak{background:var(--rust)}
+#bars{margin-top:10px}#bars b{font-variant-numeric:tabular-nums}
+summary,label{cursor:pointer;font-weight:650}details{border-top:1px solid var(--line);padding-top:16px}
+table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9rem}
+td,th{padding:9px 5px;border-bottom:1px solid var(--line)}th:first-child{text-align:left}
+tbody tr:last-child{color:var(--rust)}
+.note,details p{font-size:.92rem;color:#465e58}details p,.note{margin:12px 0}
+.scroller{overflow:auto}
+code{display:block;background:var(--paper);padding:10px 12px;overflow-wrap:anywhere;border-radius:8px}
+@media(max-width:720px){.intro{grid-template-columns:1fr;gap:10px}.case{padding:16px 20px}.case strong{margin:2px 0}nav,footer{padding-block:14px}header{margin-top:12px}button{font-size:.86rem;padding:9px 12px}h1{margin-bottom:18px}}
+</style>
+</head>
+<body>
+<nav><a href="./">← Operations Lab</a><div class="row"><button id="de" lang="de" aria-pressed="true">Deutsch</button><button id="en" lang="en" aria-pressed="false">English</button></div></nav>
+<main>
+<header>
+<small>03 / Process Mining · Python</small>
+<h1 data-i="title">Wo warten IT-Anfragen?</h1>
+<div class="intro">
+<div>
+<h2 data-i="demonstrates">Was die Demo zeigt</h2>
+<ul>
+<li data-i="one">Vergleiche die Bearbeitungsschritte und finde den Engpass.</li>
+<li data-i="two">Erkenne unvollständige Anfragen und prüfe, warum sie aus der Berechnung herausfallen.</li>
+<li data-i="three">Simuliere eine schnellere Zuweisung und rechne das Ergebnis mit dem Python-Skript nach.</li>
+</ul>
+<p class="note" data-i="tested">Alle 56 Einstellungen wurden mit Python geprüft. Die Daten sind synthetisch.</p>
+</div>
+<div class="case"><small data-i="scenario">Beispiel · Simulation</small>
+<strong>53 → 8 min</strong>
+<p data-i="caseText">So sinkt die mediane Wartezeit von der Freigabe bis zur Zuweisung, wenn jede Anfrage bis zu 45 Minuten früher zugeteilt wird.</p></div>
+</div>
+</header>
+<section aria-labelledby="cutLabel">
+<div class="row"><label id="cutLabel" data-i="cut" for="cut">Wartezeit vor der Zuweisung verkürzen</label><output id="amount" for="cut">0 min</output></div>
+<input id="cut" type="range" min="0" max="55" value="0" step="1">
+<div class="row controls"><button id="initial" data-i="initial">Ausgangslage</button><button id="example" data-i="example">45 Minuten weniger</button></div>
+<div id="answer" aria-live="polite"><span id="peak"></span><strong id="winner"></strong></div>
+<small data-i="medians">Median je Schritt · Minuten</small>
+<div id="bars"></div>
+<p class="note" data-i="excluded">3 vollständige Anfragen. Bei R4 fehlen Zuweisung und Abschluss. Dieser Fall bleibt aus der Berechnung ausgeschlossen.</p>
+<details><summary data-i="log">Ereignisprotokoll und Methode</summary>
+<p data-i="logDesc">Ausgangsdaten in Minuten ab Eingang der jeweiligen Anfrage.</p>
+<div class="scroller"><table><thead><tr id="labels"></tr></thead><tbody id="events"></tbody></table></div>
+<p data-i="method">Die Wartezeit nach der Freigabe kann pro Fall höchstens auf null sinken. Die übrigen Zeitabstände bleiben gleich. Der Median ist der mittlere Wert der drei sortierten Zeitabstände.</p>
+<p data-i="limit">Die Zeitstempel zeigen, wo die längste Verzögerung auftritt. Die Ursache lässt sich daraus allein nicht ableiten.</p>
+<p data-i="command">Mit Python nachrechnen</p><code id="cmd"></code></details>
+<noscript>Bitte aktiviere JavaScript für die Simulation. Der Python-Download funktioniert auch ohne JavaScript.</noscript>
+</section>
+</main>
+<footer><span>Rehaan Rithwan · IT Operations</span><a class="download" data-i="python" download="process.py" href="data:text/plain;base64,IiIiMDMgwrcgTG9jYXRlIGEgc2xvdyBoYW5kb2ZmIHVzaW5nIG9yZGVyZWQgbWlsZXN0b25lIGV2ZW50cyBhbmQgbWVkaWFuIGRlbGF5cy4iIiIKZnJvbSBjb2xsZWN0aW9ucyBpbXBvcnQgZGVmYXVsdGRpY3QKZnJvbSBzdGF0aXN0aWNzIGltcG9ydCBtZWRpYW4KaW1wb3J0IGFyZ3BhcnNlCgpQQVRIID0gKCJzdWJtaXR0ZWQiLCAiYXBwcm92ZWQiLCAiYXNzaWduZWQiLCAiY29tcGxldGVkIikKIyBPZmZzZXRzIGZyb20gdGhlIHN0YXJ0IG9mIGVhY2ggY2FzZSwgaW4gbWludXRlcy4KU0FNUExFID0gWyhjYXNlLCBzdGVwLCB0aW1lKQogICAgICAgICAgZm9yIGNhc2UsIHRpbWVzIGluICgoIlIxIiwgWzAsIDE1LCA3MCwgODVdKSwgKCJSMiIsIFswLCAxMCwgNTAsIDYzXSksCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICgiUjMiLCBbMCwgOCwgNjEsIDgwXSksICgiUjQiLCBbMCwgMTFdKSkKICAgICAgICAgIGZvciBzdGVwLCB0aW1lIGluIHppcChQQVRILCB0aW1lcyldCgoKZGVmIGFuYWx5emUoZXZlbnRzKToKICAgIGNhc2VzID0gZGVmYXVsdGRpY3QobGlzdCkKICAgIGZvciBjYXNlLCBzdGVwLCB0aW1lIGluIGV2ZW50czoKICAgICAgICBjYXNlc1tjYXNlXS5hcHBlbmQoKHRpbWUsIHN0ZXApKQogICAgZ2FwcywgcmVqZWN0ZWQgPSBkZWZhdWx0ZGljdChsaXN0KSwge30KICAgIGZvciBjYXNlLCB0cmFpbCBpbiBjYXNlcy5pdGVtcygpOgogICAgICAgIHRyYWlsLnNvcnQoa2V5PWxhbWJkYSBldmVudDogKGV2ZW50WzBdLCBQQVRILmluZGV4KGV2ZW50WzFdKSBpZiBldmVudFsxXSBpbiBQQVRIIGVsc2UgbGVuKFBBVEgpKSkKICAgICAgICBpZiB0dXBsZShzdGVwIGZvciBfLCBzdGVwIGluIHRyYWlsKSAhPSBQQVRIOgogICAgICAgICAgICByZWplY3RlZFtjYXNlXSA9ICJpbmNvbXBsZXRlIiBpZiBsZW4odHJhaWwpIDwgbGVuKFBBVEgpIGVsc2UgIm5vbnN0YW5kYXJkIgogICAgICAgICAgICBjb250aW51ZQogICAgICAgIGZvciAoc3RhcnQsIGJlZm9yZSksIChlbmQsIGFmdGVyKSBpbiB6aXAodHJhaWwsIHRyYWlsWzE6XSk6CiAgICAgICAgICAgIGdhcHNbZiJ7YmVmb3JlfSAtPiB7YWZ0ZXJ9Il0uYXBwZW5kKGVuZCAtIHN0YXJ0KQogICAgcmV0dXJuIHtrZXk6IG1lZGlhbih2YWx1ZXMpIGZvciBrZXksIHZhbHVlcyBpbiBnYXBzLml0ZW1zKCl9LCByZWplY3RlZAoKCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6CiAgICBjbGkgPSBhcmdwYXJzZS5Bcmd1bWVudFBhcnNlcihkZXNjcmlwdGlvbj1fX2RvY19fKQogICAgY2xpLmFkZF9hcmd1bWVudCgiLS1yZWR1Y2UtcXVldWUiLCB0eXBlPWludCwgZGVmYXVsdD0wLAogICAgICAgICAgICAgICAgICAgICBoZWxwPSJSZW1vdmUgdXAgdG8gTiBtaW51dGVzIGZyb20gYXBwcm92YWwtdG8tYXNzaWdubWVudCBpbiBlYWNoIGNhc2UiKQogICAgYXJncyA9IGNsaS5wYXJzZV9hcmdzKCkKICAgIGlmIGFyZ3MucmVkdWNlX3F1ZXVlIDwgMDoKICAgICAgICBjbGkuZXJyb3IoIlVzZSBhIG5vbi1uZWdhdGl2ZSByZWR1Y3Rpb24iKQogICAgYXBwcm92ZWQgPSB7Y2FzZTogdCBmb3IgY2FzZSwgc3RhZ2UsIHQgaW4gU0FNUExFIGlmIHN0YWdlID09ICJhcHByb3ZlZCJ9CiAgICBzYXZpbmdzID0ge2Nhc2U6IG1pbih0IC0gYXBwcm92ZWRbY2FzZV0sIGFyZ3MucmVkdWNlX3F1ZXVlKQogICAgICAgICAgICAgICBmb3IgY2FzZSwgc3RhZ2UsIHQgaW4gU0FNUExFIGlmIHN0YWdlID09ICJhc3NpZ25lZCJ9CiAgICBzY2VuYXJpbyA9IFsoY2FzZSwgc3RhZ2UsIHQgLSAoc2F2aW5nc1tjYXNlXSBpZiBzdGFnZSBpbiBQQVRIWzI6XSBlbHNlIDApKQogICAgICAgICAgICAgICAgZm9yIGNhc2UsIHN0YWdlLCB0IGluIFNBTVBMRV0KICAgIGRlbGF5cywgaW52YWxpZCA9IGFuYWx5emUoc2NlbmFyaW8pCiAgICBmb3IgaGFuZG9mZiwgbWludXRlcyBpbiBkZWxheXMuaXRlbXMoKToKICAgICAgICBwcmludChmIntoYW5kb2ZmOjI4fSB7bWludXRlc30gbWluIG1lZGlhbiIpCiAgICBwcmludCgiTG9uZ2VzdCBtZWRpYW4gaW50ZXJ2YWw6IiwgbWF4KGRlbGF5cywga2V5PWRlbGF5cy5nZXQsIGRlZmF1bHQ9Im5vbmUiKSkKICAgIHByaW50KCJFeGNsdWRlZDoiLCBpbnZhbGlkKQo=">Python-Skript laden ↓</a></footer>
+<script>
+const data=[["R1", 0, 15, 70, 85], ["R2", 0, 10, 50, 63], ["R3", 0, 8, 61, 80], ["R4", 0, 11]];
+function metrics(cut){
+  const cases=data.filter(r=>r.length===5);
+  const median=values=>values.sort((a,b)=>a-b)[Math.floor(values.length/2)];
+  return [1,2,3].map(i=>median(cases.map(row=>Math.max(0,row[i+1]-row[i]-(i===2?cut:0)))));
+}
+const get=id=>document.getElementById(id);
+const english={
+  title:'Where do IT requests get stuck?',demonstrates:'What it demonstrates',
+  one:'Find the bottleneck by comparing the time between workflow steps.',
+  two:'Spot incomplete requests and see why they are excluded.',
+  three:'Simulate a faster assignment and reproduce the results with the downloadable Python script.',
+  tested:'All 56 settings were checked against Python. The data is synthetic.',
+  scenario:'Example · Simulation',
+  caseText:'Median time from approval to assignment drops from 53 to 8 minutes when each request is assigned up to 45 minutes sooner.',
+  cut:'Reduce the wait before assignment',initial:'Baseline',example:'45 minutes less',
+  medians:'Median per step · minutes',
+  excluded:'3 complete requests. R4 is missing its assignment and completion events, so it is excluded.',
+  log:'Event log and method',logDesc:'Baseline times in minutes since each request was submitted.',
+  method:'Each wait is reduced to a minimum of zero. Other intervals stay unchanged. The median is the middle of the three sorted durations.',
+  limit:'The timestamps show where the longest delay occurs. Identifying its cause requires more evidence.',
+  command:'Reproduce in Python',python:'Download Python script ↓'
+};
+const nodes=Array.from(document.querySelectorAll('[data-i]'));
+const german=Object.fromEntries(nodes.map(el=>[el.dataset.i,el.textContent]));
+const stages={de:['Fall','Eingang','Freigabe','Zuweisung','Abschluss'],en:['Case','Submitted','Approved','Assigned','Completed']};
+let lang='de';
+for(const row of data){
+  const tr=get('events').insertRow();
+  for(let i=0;i<5;i++)tr.insertCell().textContent=row[i]??'—';
+}
+function render(cut){
+  get('cut').value=cut;
+  get('amount').textContent=cut+' min';
+  get('initial').setAttribute('aria-pressed',String(cut===0));
+  get('example').setAttribute('aria-pressed',String(cut===45));
+  const values=metrics(cut), peak=Math.max(...values);
+  const labels=values.map((_,i)=>stages[lang][i+1]+' → '+stages[lang][i+2]);
+  const leaders=labels.filter((_,i)=>values[i]===peak);
+  get('peak').textContent=(lang==='de'?(leaders.length>1?'Gleichstand':'Engpass'):(leaders.length>1?'Tie':'Bottleneck'))+' · '+peak+' min';
+  get('winner').textContent=leaders.join(lang==='de'?' und ':' and ');
+  get('bars').replaceChildren();
+  values.forEach((value,i)=>{
+    const line=document.createElement('div');
+    line.innerHTML='<div class="row"><span>'+labels[i]+'</span><b>'+value+' min</b></div><div class="track" aria-hidden="true"><div class="'+(value===peak?'peak':'')+'" style="width:'+value/55*100+'%"></div></div>';
+    get('bars').append(line);
+  });
+  get('cmd').textContent='python process.py --reduce-queue '+cut;
+}
+function changeLanguage(code){
+  lang=code;
+  document.documentElement.lang=lang;
+  const text=lang==='de'?german:english;
+  for(const el of nodes)el.textContent=text[el.dataset.i];
+  for(const id of ['de','en'])get(id).setAttribute('aria-pressed',String(id===lang));
+  get('labels').replaceChildren();
+  for(const stage of stages[lang]){
+    const cell=document.createElement('th');
+    cell.scope='col';
+    cell.textContent=stage;
+    get('labels').append(cell);
+  }
+  render(Number(get('cut').value));
+}
+get('de').onclick=()=>changeLanguage('de');
+get('en').onclick=()=>changeLanguage('en');
+get('initial').onclick=()=>render(0);
+get('example').onclick=()=>render(45);
+get('cut').oninput=e=>render(Number(e.target.value));
+changeLanguage(new URLSearchParams(location.search).get('lang')==='en'?'en':'de');
+</script>
+</body>
+</html>
