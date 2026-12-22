@@ -214,7 +214,7 @@
   function heroSection() {
     const typed = h("span", { class: "typed", "aria-hidden": "true" });
     const canvas = h("canvas", { class: "net", "aria-hidden": "true" });
-    const art = h("img", { class: "hero-art", src: "assets/neural-net.svg", alt: lang === "de" ? "Abstraktes neuronales Netz mit einem hervorgehobenen Pfad" : "Abstract neural network with one highlighted path", width: "640", height: "520" });
+    const portrait = h("img", { class: "hero-art", src: "assets/rehaan-rithwan.svg", alt: T2("Portrait of Rehaan Rithwan", "Porträt von Rehaan Rithwan"), width: "800", height: "800", fetchpriority: "high" });
     const s = h("section", { id: "top", class: "hero", "aria-labelledby": "hero-h" },
       canvas,
       h("div", { class: "hero-inner" },
@@ -228,7 +228,7 @@
             h("a", { class: "btn primary", href: "#contact", text: ui("cta2") }),
             h("a", { class: "btn", href: "#projects", text: T2("See my projects", "Projekte ansehen") }),
             h("a", { class: "btn", href: "work.html", text: ui("work") }))),
-        h("div", { class: "hero-art-wrap" }, art)));
+        h("div", { class: "hero-art-wrap" }, portrait)));
     queueMicrotask(() => {
       netStop = initNet(canvas);
       startTyped(typed, P.hero.typed);
