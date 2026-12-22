@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT-Inventur · Operations Lab · Rehaan Rithwan</title>
+<meta name="description" content="Zwei Gerätelisten vergleichen, doppelte Seriennummern erkennen und Teamwechsel manuell prüfen. Interaktive Demo mit Python und CSV.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e31;--mint:#b6f2cf;--paper:#f4f6f1;--rule:#d6ded8;--green:#107562;--rust:#994129}
+body{margin:0 auto;padding:0 4% 28px;max-width:1120px;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+nav,footer,.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--green)}
+nav,footer{padding-block:24px;font-size:14px}
+header{margin:3vh 0 24px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2.6rem,6.6vw,4.7rem);line-height:1.04;letter-spacing:-.065em;margin:12px 0 16px}
+h2{font-size:1.55rem;letter-spacing:-.035em;margin:0 0 12px}
+p{max-width:70ch}
+header p,.hint{color:#455c59}
+small,legend{font:600 .76rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.075em;color:var(--green)}
+button,.download{font:600 .9rem system-ui;cursor:pointer;background:white;border:1px solid #9db3aa;border-radius:10px;padding:11px 15px;color:var(--ink);text-decoration:none}
+button:enabled:hover,.download:hover{background:var(--mint);color:var(--ink)}
+button.primary{background:var(--ink);color:white;border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #3566cb;outline-offset:3px}
+details{border-block:1px solid var(--rule);padding:16px 0}
+summary{font-weight:650;cursor:pointer}
+.inputs,#workspace{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+textarea,input{font:15px/1.4 ui-monospace,monospace;color:inherit;width:100%;margin-top:7px;border-radius:9px;border:1px solid #9db3aa;padding:10px}
+textarea{resize:vertical;min-height:180px}
+label{font-weight:600;display:block;font-size:.93rem}
+.hint{font-size:.92rem;margin:10px 0}
+#metrics{display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);border-radius:18px;padding:20px 24px;gap:12px;margin:20px 0;color:white}
+#metrics strong{color:var(--mint);display:block;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.1;letter-spacing:-.04em}
+#metrics span{font-size:.89rem}
+.panel{padding:clamp(16px,2.7vw,28px);border:1px solid var(--rule);border-radius:18px;background:white;min-width:0}
+#list{display:grid;gap:4px;max-height:422px;overflow:auto;padding:3px}
+#list button{display:flex;justify-content:space-between;align-items:center;gap:6px;border:1px solid transparent;text-align:left;width:100%;padding:10px;overflow-wrap:anywhere}
+#list button:nth-child(odd){background:#f5f7f3}
+#list button[aria-pressed=true]{background:#e5f6ea;border-color:var(--green)}
+#list span{font-weight:500;color:var(--green);font-size:.84rem;text-align:right}
+#list .error{color:var(--rust)}
+#list .open{color:#735211}
+#id{font-size:1.8rem;overflow-wrap:anywhere}
+#status{font-size:.9rem;font-weight:650;color:var(--green)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:.96rem;padding:14px 0;border-block:1px solid var(--rule)}
+dd{margin:0;overflow-wrap:anywhere;font-weight:600;text-align:right}
+#review{margin-top:14px}
+#review .row{justify-content:flex-start;margin-top:12px}
+#notice{font-weight:600;margin:12px 0;color:var(--green)}
+#notice.error{color:var(--rust)}
+.actions{margin-block:16px}
+[hidden]{display:none!important}
+@media(max-width:750px){.inputs,#workspace{grid-template-columns:1fr}#metrics{grid-template-columns:1fr 1fr;padding:18px}#list{max-height:220px}nav,footer{gap:10px}#detail{scroll-margin:12px}}
+</style>
+</head>
+<body>
+<nav><a href="https://10rehaanrithwan-byte.github.io/demos/">← Operations Lab</a><a href="https://github.com/10rehaanrithwan-byte/10rehaanrithwan-byte.github.io/tree/main/demos/inventory">Projekt auf GitHub ↗</a></nav>
+<main>
+<header>
+<small>02 / IT-Administration &nbsp; · &nbsp; Python + CSV</small>
+<h1>IT-Inventur</h1>
+<p>Welche Geräte haben das Team gewechselt? Vergleiche den Bestand mit dem Scan und entscheide, welche Zuordnung du freigeben würdest.</p>
+</header>
+<details id="sources">
+<summary>Gerätelisten ansehen und ändern</summary>
+<p class="hint">Nur Testdaten verwenden. Zwei Spalten ohne Anführungszeichen, getrennt durch Komma oder Semikolon. Änderungen verwerfen bisherige Entscheidungen.</p>
+<div class="inputs">
+<label>Bestand<textarea id="register" rows="9" spellcheck="false" autocomplete="off"></textarea></label>
+<label>Scan<textarea id="scan" rows="9" spellcheck="false" autocomplete="off"></textarea></label>
+</div>
+<button id="compare" class="primary">Neu abgleichen</button>
+</details>
+<div id="notice" role="status"></div>
+<div id="results">
+<div id="metrics" aria-live="polite">
+<div><strong id="total"></strong><span>Geräte</span></div>
+<div><strong id="ok"></strong><span>Identisch</span></div>
+<div><strong id="blocked"></strong><span>Gesperrt</span></div>
+<div><strong id="pending"></strong><span>Freigabe offen</span></div>
+</div>
+<div id="workspace">
+<div class="panel">
+<h2>Geräte auswählen</h2>
+<div id="list"></div>
+</div>
+<section class="panel" id="detail" aria-labelledby="id">
+<small>Einzelprüfung</small>
+<div class="row"><h2 id="id"></h2><span id="status"></span></div>
+<dl><dt>Bestand</dt><dd id="old"></dd><dt>Scan</dt><dd id="new"></dd><dt>Entscheidung</dt><dd id="decision"></dd></dl>
+<p id="reason"></p>
+<div id="review">
+<label>Seriennummer zur Freigabe bestätigen<input id="confirm" autocomplete="off" spellcheck="false"></label>
+<div class="row"><button id="approve" class="primary" disabled>Freigeben</button><button id="defer">Zurückstellen</button></div>
+</div>
+<p class="hint">Simulation mit fiktiven Daten. Eine Freigabe gilt nur für den Prüfbericht. Beide Listen bleiben unverändert.</p>
+</section>
+</div>
+<button id="save" class="primary">Prüfbericht laden (.json)</button>
+</div>
+<div class="row actions">
+<button id="reset">Beispiel zurücksetzen</button>
+<a class="download" id="python" download="inventory.py" href="data:text/plain;base64,IiIiSVQtSW52ZW50dXIgbWl0IG1hbnVlbGxlciBGcmVpZ2FiZS4gUHl0aG9uIDMuMTArLCBrZWluZSBleHRlcm5lbiBQYWtldGUuIiIiCmltcG9ydCBhcmdwYXJzZQppbXBvcnQganNvbgppbXBvcnQgcmUKaW1wb3J0IHN5cwppbXBvcnQgdW5pdHRlc3QKZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCgpSRUdJU1RFUiA9ICIiInNlcmlhbCxhc3NpZ25lZF90bwpOQi0xMDEsU3VwcG9ydApOQi0xMDIsVmVydHJpZWIKTkItMTAzLExvZ2lzdGlrCk5CLTEwNCxTdXBwb3J0Ck5CLTEwNixNYXJrZXRpbmcKTkItMTA3LEVpbmthdWYKTkItMTA4LFBlcnNvbmFsIiIiCgpTQ0FOID0gIiIic2VyaWFsLGFzc2lnbmVkX3RvCiBuYi0xMDEgLHN1cHBvcnQKTkItMTAyLEVpbmthdWYKTkItMTA0LFN1cHBvcnQKbmItMTA0LFZlcnRyaWViCk5CLTEwNSxMb2dpc3RpawpOQi0xMDYsCk5CLTEwNyxFaW5rYXVmCk5CLTEwOCxQZXJzb25hbCIiIgoKCmRlZiByZWFkX2xpc3QodGV4dCk6CiAgICAiIiJCZXd1c3N0IGVpbmZhY2hlcyBDU1YtRm9ybWF0IG9obmUgQW5mw7xocnVuZ3N6ZWljaGVuIG9kZXIgZWluZ2ViZXR0ZXRlIFRyZW5uZXIuIiIiCiAgICBsaW5lcyA9IHRleHQubHN0cmlwKCJcdWZlZmYiKS5zdHJpcCgpLnNwbGl0bGluZXMoKQogICAgaWYgbm90IGxpbmVzIG9yIGxpbmVzWzBdLnN0cmlwKCkgbm90IGluICgic2VyaWFsLGFzc2lnbmVkX3RvIiwgInNlcmlhbDthc3NpZ25lZF90byIpOgogICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIktvcGZ6ZWlsZSBzZXJpYWwsYXNzaWduZWRfdG8gZmVobHQuIikKICAgIHNlcCA9IGxpbmVzWzBdLnN0cmlwKClbNl0KICAgIHJlY29yZHMgPSB7fQogICAgZm9yIG51bWJlciwgbGluZSBpbiBlbnVtZXJhdGUobGluZXNbMTpdLCAyKToKICAgICAgICBpZiBub3QgbGluZS5zdHJpcCgpOgogICAgICAgICAgICBjb250aW51ZQogICAgICAgIGlmIGxpbmUuY291bnQoc2VwKSAhPSAxIG9yICciJyBpbiBsaW5lOgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKGYiWmVpbGUge251bWJlcn06IFp3ZWkgdW5xdW90aWVydGUgU3BhbHRlbiBlcndhcnRldC4iKQogICAgICAgIHJhdywgdGVhbSA9ICh2YWx1ZS5zdHJpcCgpIGZvciB2YWx1ZSBpbiBsaW5lLnNwbGl0KHNlcCkpCiAgICAgICAgaWYgbm90IHJlLmZ1bGxtYXRjaChyIltBLVphLXowLTldW0EtWmEtejAtOS5fLV17MCwzOX0iLCByYXcpOgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKGYiWmVpbGUge251bWJlcn06IFNlcmllbm51bW1lciBmZWhsdCBvZGVyIGlzdCB1bmfDvGx0aWcuIikKICAgICAgICBpZiBsZW4odGVhbSkgPiA2MCBvciBhbnkoYyBpbiB0ZWFtIGZvciBjIGluICIsO1x0Iik6CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoZiJaZWlsZSB7bnVtYmVyfTogVW5nw7xsdGlnZXIgVGVhbW5hbWUuIikKICAgICAgICByZWNvcmRzLnNldGRlZmF1bHQocmF3LnVwcGVyKCksIFtdKS5hcHBlbmQodGVhbSkKICAgIGlmIG5vdCByZWNvcmRzOgogICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIktlaW5lIEdlcsOkdGUgZ2VmdW5kZW4uIikKICAgIHJldHVybiByZWNvcmRzCgoKZGVmIGNvbXBhcmUocmVnaXN0ZXIsIHNjYW4pOgogICAgIiIiRWluZSBFcmdlYm5pc3plaWxlIGplIFNlcmllbm51bW1lciwgYXVjaCBiZWkgTWVocmZhY2h0cmVmZmVybi4iIiIKICAgIGZvciBzZXJpYWwgaW4gc29ydGVkKHJlZ2lzdGVyLmtleXMoKSB8IHNjYW4ua2V5cygpKToKICAgICAgICBvbGQsIG5ldyA9IHJlZ2lzdGVyLmdldChzZXJpYWwsIFtdKSwgc2Nhbi5nZXQoc2VyaWFsLCBbXSkKICAgICAgICBpZiBsZW4ob2xkKSA+IDEgb3IgbGVuKG5ldykgPiAxOgogICAgICAgICAgICBzdGF0dXMgPSAiRHVwbGlrYXQiCiAgICAgICAgZWxpZiBub3Qgb2xkOgogICAgICAgICAgICBzdGF0dXMgPSAiTmljaHQgaW0gQmVzdGFuZCIKICAgICAgICBlbGlmIG5vdCBuZXc6CiAgICAgICAgICAgIHN0YXR1cyA9ICJOaWNodCBpbSBTY2FuIgogICAgICAgIGVsaWYgbm90IG9sZFswXSBvciBub3QgbmV3WzBdOgogICAgICAgICAgICBzdGF0dXMgPSAiVGVhbSBmZWhsdCIKICAgICAgICBlbGlmIG9sZFswXS5sb3dlcigpICE9IG5ld1swXS5sb3dlcigpOgogICAgICAgICAgICBzdGF0dXMgPSAiVGVhbXdlY2hzZWwiCiAgICAgICAgZWxzZToKICAgICAgICAgICAgc3RhdHVzID0gIk9LIgogICAgICAgIHlpZWxkIGRpY3Qoc2VyaWFsPXNlcmlhbCwgYmVzdGFuZD1vbGQsIHNjYW49bmV3LCBzdGF0dXM9c3RhdHVzKQoKCmRlZiByZXZpZXcocm93cywgYXNrPU5vbmUpOgogICAgIiIiTnVyIGVpbmRldXRpZ2UgV2VjaHNlbCBrw7ZubmVuIG5hY2ggRWluemVscHLDvGZ1bmcgZnJlaWdlZ2ViZW4gd2VyZGVuLiIiIgogICAgcmVwb3J0ID0gW10KICAgIGZvciByb3cgaW4gcm93czoKICAgICAgICBkZWNpc2lvbiA9ICJLZWluZSDDhG5kZXJ1bmciIGlmIHJvd1sic3RhdHVzIl0gPT0gIk9LIiBlbHNlICJHZXNwZXJydCIKICAgICAgICBpZiByb3dbInN0YXR1cyJdID09ICJUZWFtd2VjaHNlbCI6CiAgICAgICAgICAgIGRlY2lzaW9uID0gIk9mZmVuIgogICAgICAgICAgICBpZiBhc2sgaXMgbm90IE5vbmU6CiAgICAgICAgICAgICAgICBrZXkgPSByb3dbInNlcmlhbCJdCiAgICAgICAgICAgICAgICB0ZXh0ID0gZid7a2V5fToge3Jvd1siYmVzdGFuZCJdWzBdfSDihpIge3Jvd1sic2NhbiJdWzBdfScKICAgICAgICAgICAgICAgIHJlcGx5ID0gYXNrKGYie3RleHR9LiDDnGJlcmdhYmViZWxlZyBnZXByw7xmdD8gWnVyIEZyZWlnYWJlIHtrZXl9IGVpbmdlYmVuLCBzb25zdCBFbnRlcjogIikKICAgICAgICAgICAgICAgIGRlY2lzaW9uID0gIkZyZWlnZWdlYmVuIiBpZiByZXBseS5zdHJpcCgpID09IGtleSBlbHNlICJadXLDvGNrZ2VzdGVsbHQiCiAgICAgICAgcmVwb3J0LmFwcGVuZCh7Kipyb3csICJlbnRzY2hlaWR1bmciOiBkZWNpc2lvbn0pCiAgICByZXR1cm4gcmVwb3J0CgoKY2xhc3MgQ2hlY2tzKHVuaXR0ZXN0LlRlc3RDYXNlKToKICAgIGRlZiBzZXRVcChzZWxmKToKICAgICAgICBzZWxmLnJvd3MgPSBsaXN0KGNvbXBhcmUocmVhZF9saXN0KFJFR0lTVEVSKSwgcmVhZF9saXN0KFNDQU4pKSkKCiAgICBkZWYgdGVzdF9leGFtcGxlKHNlbGYpOgogICAgICAgIHNlbGYuYXNzZXJ0RXF1YWwoW3JbInN0YXR1cyJdIGZvciByIGluIHNlbGYucm93c10sCiAgICAgICAgICAgICAgICAgICAgICAgICBbIk9LIiwgIlRlYW13ZWNoc2VsIiwgIk5pY2h0IGltIFNjYW4iLCAiRHVwbGlrYXQiLAogICAgICAgICAgICAgICAgICAgICAgICAgICJOaWNodCBpbSBCZXN0YW5kIiwgIlRlYW0gZmVobHQiLCAiT0siLCAiT0siXSkKCiAgICBkZWYgdGVzdF9kdXBsaWNhdGVfb25fZWl0aGVyX3NpZGUoc2VsZik6CiAgICAgICAgZm9yIGEsIGIgaW4gWyhbIlgiLCAiWCJdLCBbIlkiXSksIChbIlkiXSwgWyJYIiwgIlgiXSksIChbXSwgWyJYIiwgIlgiXSldOgogICAgICAgICAgICByb3cgPSBuZXh0KGNvbXBhcmUoeyJBIjogYX0sIHsiQSI6IGJ9KSkKICAgICAgICAgICAgc2VsZi5hc3NlcnRFcXVhbChyb3dbInN0YXR1cyJdLCAiRHVwbGlrYXQiKQoKICAgIGRlZiB0ZXN0X25vcm1hbGl6YXRpb24oc2VsZik6CiAgICAgICAgc2VsZi5hc3NlcnRFcXVhbChyZWFkX2xpc3QoIlx1ZmVmZnNlcmlhbDthc3NpZ25lZF90b1xuIG5iLTEgOyBUZWFtIEEgIiksIHsiTkItMSI6IFsiVGVhbSBBIl19KQoKICAgIGRlZiB0ZXN0X2JhZF9pbnB1dChzZWxmKToKICAgICAgICBmb3IgY2FzZSBpbiAoIiIsICJzZXJpYWwsYXNzaWduZWRfdG8iLCAiaWQsb3duZXJcbkEsQiIsICJzZXJpYWwsYXNzaWduZWRfdG9cbixYIiwKICAgICAgICAgICAgICAgICAgICAgInNlcmlhbCxhc3NpZ25lZF90b1xuQSxCLEMiLCAnc2VyaWFsLGFzc2lnbmVkX3RvXG4iQSIsQicpOgogICAgICAgICAgICB3aXRoIHNlbGYuc3ViVGVzdChjYXNlPWNhc2UpLCBzZWxmLmFzc2VydFJhaXNlcyhWYWx1ZUVycm9yKToKICAgICAgICAgICAgICAgIHJlYWRfbGlzdChjYXNlKQoKICAgIGRlZiB0ZXN0X2RlZmF1bHRfbm9fYXBwcm92YWwoc2VsZik6CiAgICAgICAgc2VsZi5hc3NlcnRGYWxzZShhbnkoclsiZW50c2NoZWlkdW5nIl0gPT0gIkZyZWlnZWdlYmVuIiBmb3IgciBpbiByZXZpZXcoc2VsZi5yb3dzKSkpCgogICAgZGVmIHRlc3RfZXhwbGljaXRfZGVjaXNpb25fb25seShzZWxmKToKICAgICAgICBjYWxscyA9IFtdCiAgICAgICAgcmVzdWx0ID0gcmV2aWV3KHNlbGYucm93cywgbGFtYmRhIHByb21wdDogY2FsbHMuYXBwZW5kKHByb21wdCkgb3IgIk5CLTEwMiIpCiAgICAgICAgc2VsZi5hc3NlcnRFcXVhbChsZW4oY2FsbHMpLCAxKQogICAgICAgIHNlbGYuYXNzZXJ0RXF1YWwoW3JbInNlcmlhbCJdIGZvciByIGluIHJlc3VsdCBpZiByWyJlbnRzY2hlaWR1bmciXSA9PSAiRnJlaWdlZ2ViZW4iXSwgWyJOQi0xMDIiXSkKICAgICAgICBzZWxmLmFzc2VydEVxdWFsKHN1bShyWyJlbnRzY2hlaWR1bmciXSA9PSAiR2VzcGVycnQiIGZvciByIGluIHJlc3VsdCksIDQpCgogICAgZGVmIHRlc3Rfd3Jvbmdfc2VyaWFsKHNlbGYpOgogICAgICAgIHNlbGYuYXNzZXJ0RXF1YWwocmV2aWV3KHNlbGYucm93cywgbGFtYmRhIF86ICJOQi0xMDEiKVsxXVsiZW50c2NoZWlkdW5nIl0sICJadXLDvGNrZ2VzdGVsbHQiKQoKCmRlZiBtYWluKCk6CiAgICBwYXJzZXIgPSBhcmdwYXJzZS5Bcmd1bWVudFBhcnNlcihkZXNjcmlwdGlvbj1fX2RvY19fKQogICAgcGFyc2VyLmFkZF9hcmd1bWVudCgiLS1yZWdpc3RlciIsIHR5cGU9UGF0aCkKICAgIHBhcnNlci5hZGRfYXJndW1lbnQoIi0tc2NhbiIsIHR5cGU9UGF0aCkKICAgIHBhcnNlci5hZGRfYXJndW1lbnQoIi0tcmV2aWV3IiwgYWN0aW9uPSJzdG9yZV90cnVlIiwgaGVscD0iVGVhbXdlY2hzZWwgZWluemVsbiBwcsO8ZmVuIikKICAgIHBhcnNlci5hZGRfYXJndW1lbnQoIi0tdGVzdCIsIGFjdGlvbj0ic3RvcmVfdHJ1ZSIsIGhlbHA9IlNlbGJzdHRlc3RzIGF1c2bDvGhyZW4iKQogICAgYXJncyA9IHBhcnNlci5wYXJzZV9hcmdzKCkKICAgIGlmIGFyZ3MudGVzdDoKICAgICAgICBzdWl0ZSA9IHVuaXR0ZXN0LmRlZmF1bHRUZXN0TG9hZGVyLmxvYWRUZXN0c0Zyb21UZXN0Q2FzZShDaGVja3MpCiAgICAgICAgcmV0dXJuIGludChub3QgdW5pdHRlc3QuVGV4dFRlc3RSdW5uZXIodmVyYm9zaXR5PTIpLnJ1bihzdWl0ZSkud2FzU3VjY2Vzc2Z1bCgpKQogICAgaWYgYm9vbChhcmdzLnJlZ2lzdGVyKSAhPSBib29sKGFyZ3Muc2Nhbik6CiAgICAgICAgcGFyc2VyLmVycm9yKCItLXJlZ2lzdGVyIHVuZCAtLXNjYW4genVzYW1tZW4gYW5nZWJlbiIpCiAgICB0cnk6CiAgICAgICAgcmVnaXN0ZXJzID0gcmVhZF9saXN0KGFyZ3MucmVnaXN0ZXIucmVhZF90ZXh0KGVuY29kaW5nPSJ1dGYtOCIpIGlmIGFyZ3MucmVnaXN0ZXIgZWxzZSBSRUdJU1RFUikKICAgICAgICBzY2FucyA9IHJlYWRfbGlzdChhcmdzLnNjYW4ucmVhZF90ZXh0KGVuY29kaW5nPSJ1dGYtOCIpIGlmIGFyZ3Muc2NhbiBlbHNlIFNDQU4pCiAgICBleGNlcHQgKE9TRXJyb3IsIFZhbHVlRXJyb3IpIGFzIGVycm9yOgogICAgICAgIHBhcnNlci5lcnJvcihzdHIoZXJyb3IpKQoKICAgIGRlZiBwcm9tcHQodGV4dCk6CiAgICAgICAgcHJpbnQodGV4dCwgZW5kPSIiLCBmaWxlPXN5cy5zdGRlcnIsIGZsdXNoPVRydWUpCiAgICAgICAgcmV0dXJuIHN5cy5zdGRpbi5yZWFkbGluZSgpCgogICAgcm93cyA9IHJldmlldyhjb21wYXJlKHJlZ2lzdGVycywgc2NhbnMpLCBwcm9tcHQgaWYgYXJncy5yZXZpZXcgZWxzZSBOb25lKQogICAgcHJpbnQoanNvbi5kdW1wcyhyb3dzLCBlbnN1cmVfYXNjaWk9RmFsc2UsIGluZGVudD0yKSkKICAgIHJldHVybiAwCgoKaWYgX19uYW1lX18gPT0gIl9fbWFpbl9fIjoKICAgIHN5cy5leGl0KG1haW4oKSkK">Python mit Tests laden ↓</a>
+</div>
+<details><summary>Wie funktioniert der Abgleich?</summary>
+<p class="hint">Seriennummern werden ohne äußere Leerzeichen in Großbuchstaben verglichen. Bei Teamnamen spielt Groß- und Kleinschreibung keine Rolle. Mehrfache Seriennummern, fehlende Geräte oder leere Zuordnungen sperren den Fall. Ein fehlender Scan kann auch ein ausgeschaltetes Gerät bedeuten.</p>
+<p class="hint">Beispiel zum Ausprobieren: Für NB-102 liegt im Szenario ein Übergabebeleg an den Einkauf vor. Bestätige die Seriennummer oder stelle den Wechsel zurück. Wähle anschließend NB-104 und prüfe, warum es keine Freigabe gibt.</p>
+<p class="hint">Der Browser rechnet lokal mit JavaScript. Das Python-Skript enthält dieselben Beispieldaten und Regeln. Es gibt keine Anmeldung oder Anbindung an ein Inventarsystem. Beim Neuladen gehen Entscheidungen verloren.</p>
+</details>
+<details><summary>Wie viel Zeit könnte das sparen?</summary>
+<p class="hint">Beispiel für 100 Geräte mit fünf Ausnahmen. Bei 30 Sekunden pro Gerät dauert der Vergleich von Hand 50 Minuten. Für das Laden und Kontrollieren der Listen nehmen wir drei Minuten an. Die fünf Ausnahmen kosten in beiden Fällen je zwei Minuten. Das ergibt 60 statt 13 Minuten Gesamtaufwand und eine mögliche Ersparnis von 47 Minuten. Diese Annahmen wurden nicht im Betrieb gemessen.</p>
+</details>
+<noscript>Bitte JavaScript aktivieren oder das Python-Skript verwenden.</noscript>
+</main>
+<footer><span>Rehaan Rithwan · Operations Lab</span><a href="https://10rehaanrithwan-byte.github.io/">Portfolio ↗</a></footer>
+<script>
+'use strict';
+const sample = ["serial,assigned_to\nNB-101,Support\nNB-102,Vertrieb\nNB-103,Logistik\nNB-104,Support\nNB-106,Marketing\nNB-107,Einkauf\nNB-108,Personal", "serial,assigned_to\n nb-101 ,support\nNB-102,Einkauf\nNB-104,Support\nnb-104,Vertrieb\nNB-105,Logistik\nNB-106,\nNB-107,Einkauf\nNB-108,Personal"];
+function parse(text) {
+  const lines = text.trim().split(/\r\n|\n|\r/);
+  const header = lines.shift().trim();
+  if (!['serial,assigned_to','serial;assigned_to'].includes(header)) throw Error('Kopfzeile serial,assigned_to fehlt.');
+  const result = new Map();
+  lines.forEach((line,i) => {
+    if (!line.trim()) return;
+    const columns = line.split(header[6]).map(s=>s.trim());
+    if (columns.length !== 2 || line.includes('"')) throw Error('Zeile '+(i+2)+' benötigt zwei Spalten ohne Anführungszeichen.');
+    const [raw,team] = columns;
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,39}$/.test(raw)) throw Error('Seriennummer fehlt oder ist ungültig in Zeile '+(i+2)+'.');
+    if ([...team].length>60 || /[,;\t]/.test(team)) throw Error('Ungültiger Teamname in Zeile '+(i+2)+'.');
+    const serial = raw.toUpperCase();
+    if (!result.has(serial)) result.set(serial,[]);
+    result.get(serial).push(team);
+  });
+  if (!result.size) throw Error('Keine Geräte gefunden.');
+  return result;
+}
+function reconcile(a,b) {
+  return [...new Set([...a.keys(),...b.keys()])].sort().map(serial=>{
+    const bestand = a.get(serial) || [], scan = b.get(serial) || [];
+    let status;
+    if (bestand.length>1 || scan.length>1) status='Duplikat';
+    else if (!bestand.length) status='Nicht im Bestand';
+    else if (!scan.length) status='Nicht im Scan';
+    else if (!bestand[0] || !scan[0]) status='Team fehlt';
+    else if (bestand[0].toLowerCase() !== scan[0].toLowerCase()) status='Teamwechsel';
+    else status='OK';
+    const entscheidung = status==='OK' ? 'Keine Änderung' : status==='Teamwechsel' ? 'Offen' : 'Gesperrt';
+    return {serial,bestand,scan,status,entscheidung};
+  });
+}
+const get=id=>document.getElementById(id);
+const show=(id,value)=>{get(id).textContent=value;};
+const reasons={
+  'OK':'Die Zuordnungen stimmen überein.',
+  'Duplikat':'Eine Seriennummer kommt mehrfach vor. Prüfe alle Einträge und korrigiere die Quelle vor dem nächsten Abgleich.',
+  'Nicht im Bestand':'Prüfe Wareneingang und Seriennummer, bevor du das Gerät erfasst.',
+  'Nicht im Scan':'Prüfe, ob das Gerät offline ist. Der fehlende Scan allein belegt keinen Verlust.',
+  'Team fehlt':'Ergänze die fehlende Zuordnung in der Quelle und starte den Abgleich erneut.',
+  'Teamwechsel':'Prüfe zuerst den Übergabebeleg. Ohne Nachweis bitte zurückstellen.'
+};
+let records=[], selected=null;
+function notice(message,error=false){
+  show('notice',message);
+  get('notice').className=error?'error':'';
+}
+function invalidate(){
+  records=[];selected=null;
+  get('results').hidden=true;
+  notice('Daten geändert. Bitte neu abgleichen.');
+}
+function check(){
+  try{
+    const read=id=>{
+      try{return parse(get(id).value);}
+      catch(e){throw Error((id==='scan'?'Scan · ':'Bestand · ')+e.message);}
+    };
+    records=reconcile(read('register'),read('scan'));
+    selected=records.find(r=>r.status==='Teamwechsel')||records[0];
+    get('results').hidden=false;
+    get('sources').open=false;
+    notice('');
+    render();
+  } catch(e) {
+    invalidate();
+    get('sources').open=true;
+    notice(e.message,true);
+  }
+}
+function selectRecord(record){
+  selected=record;
+  for (const button of get('list').children) button.setAttribute('aria-pressed',String(button.dataset.key===record.serial));
+  show('id',record.serial);
+  show('old',record.bestand.map(x=>x||'Leer').join(' / ')||'—');
+  show('new',record.scan.map(x=>x||'Leer').join(' / ')||'—');
+  show('status',record.status);
+  show('decision',record.entscheidung);
+  show('reason',record.entscheidung==='Freigegeben'?'Die Freigabe ist im Bericht vermerkt.':record.entscheidung==='Zurückgestellt'?'Der Wechsel wartet auf Klärung.':reasons[record.status]);
+  get('review').hidden=record.entscheidung!=='Offen';
+  get('confirm').value='';
+  get('approve').disabled=true;
+}
+function render(){
+  show('total',records.length);
+  show('ok',records.filter(r=>r.status==='OK').length);
+  show('blocked',records.filter(r=>r.entscheidung==='Gesperrt').length);
+  show('pending',records.filter(r=>r.entscheidung==='Offen').length);
+  const list=get('list');
+  list.replaceChildren();
+  for (const record of records) {
+    const button=document.createElement('button');
+    const label=document.createElement('span');
+    button.dataset.key=record.serial;
+    button.textContent=record.serial;
+    const decided=['Freigegeben','Zurückgestellt'].includes(record.entscheidung);
+    label.textContent=decided?record.entscheidung:record.status;
+    label.className=record.entscheidung==='Gesperrt'?'error':record.entscheidung==='Offen'?'open':'';
+    button.append(label);
+    button.onclick=()=>{
+      selectRecord(record);
+      notice('');
+      if (window.matchMedia('(max-width:750px)').matches) get('detail').scrollIntoView();
+    };
+    list.append(button);
+  }
+  selectRecord(selected);
+}
+function decide(approve){
+  if (!selected || selected.entscheidung!=='Offen') return;
+  if (approve && get('confirm').value.trim()!==selected.serial) return;
+  selected.entscheidung=approve?'Freigegeben':'Zurückgestellt';
+  notice(selected.serial+' · '+selected.entscheidung+'. Die Quelldaten bleiben unverändert.');
+  render();
+}
+function reset(){
+  get('register').value=sample[0];
+  get('scan').value=sample[1];
+  check();
+}
+get('confirm').oninput=()=>{get('approve').disabled=!selected||get('confirm').value.trim()!==selected.serial;};
+get('approve').onclick=()=>decide(true);
+get('defer').onclick=()=>decide(false);
+get('compare').onclick=check;
+get('register').oninput=get('scan').oninput=invalidate;
+get('reset').onclick=reset;
+get('save').onclick=()=>{
+  if (!records.length) return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(records,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=url;link.download='inventur-pruefbericht.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+reset();
+</script>
+</body>
+</html>
