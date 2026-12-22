@@ -14,7 +14,7 @@ Double-click `index.html`, or run `python3 -m http.server` and open http://local
 ## Update content
 1. Open `data.js`. Change the English and German strings inside `T("...", "...")`.
 2. Email: set `contact.email` to show an address (left empty on purpose).
-3. Medium/long-term goals and bucket-list items 7-8 are placeholders: replace the text.
+3. Goals (text, time labels, focus tags) are under `direction`; the bucket list is under `bucket`.
 4. Items marked `REVIEW` are proposed wording to confirm.
 5. Commit and push; GitHub Pages republishes automatically.
 

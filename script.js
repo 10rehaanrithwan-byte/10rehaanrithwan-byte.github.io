@@ -14,7 +14,6 @@
   let lang = initialLang();
   let netStop = null;
   let typedTimer = null;
-  let quoteIndex = 0;
 
   function initialLang() {
     const q = new URLSearchParams(location.search).get("lang");
@@ -45,15 +44,17 @@
     if (Array.isArray(kid)) kid.forEach((k) => append(e, k));
     else e.append(kid.nodeType ? kid : doc.createTextNode(String(kid)));
   }
+  const EYEBROW_DE = { about: "ÜBER MICH", principles: "GRUNDSÄTZE", journey: "WERDEGANG", experience: "ERFAHRUNG", skills: "FÄHIGKEITEN", projects: "PROJEKTE", goals: "ZIELE", languages: "SPRACHEN", contact: "KONTAKT" };
+  const eyebrow = (id) => (lang === "de" && EYEBROW_DE[id]) || id.toUpperCase();
   function section(id, num, title, cls) {
     const s = h("section", { id, class: "section reveal" + (cls ? " " + cls : ""), "aria-labelledby": id + "-h" });
-    s.append(h("p", { class: "eyebrow" }, h("span", { class: "eyebrow-num", text: num }), " / ", id.toUpperCase().replace("-", " ")));
+    s.append(h("p", { class: "eyebrow" }, h("span", { class: "eyebrow-num", text: num }), " / ", eyebrow(id)));
     s.append(h("h2", { id: id + "-h", text: title }));
     return s;
   }
   const extLink = (href, label, cls) => {
     const u = safeURL(href);
-    return u ? h("a", { href: u, rel: "noopener noreferrer", target: "_blank", class: cls || "text-link" }, label, h("span", { class: "sr-only", text: " (opens in a new tab)" })) : h("span", { text: label });
+    return u ? h("a", { href: u, rel: "noopener noreferrer", target: "_blank", class: cls || "text-link" }, label, h("span", { class: "sr-only", text: T2(" (opens in a new tab)", " (öffnet in neuem Tab)") })) : h("span", { text: label });
   };
 
   /* ---------- header / footer ---------- */
@@ -186,7 +187,7 @@
         h("p", { class: "mono period", text: tx(item.period) }),
         item.status ? h("span", { class: "badge", text: tx(item.status) }) : null),
       h("h3", { text: tx(item.title) }),
-      h("p", { class: "org", text: item.org }),
+      h("p", { class: "org", text: tx(item.org) }),
       h("ul", { class: "list" }, (item.points || []).map((p) => h("li", { text: tx(p) }))),
       item.outcome ? h("p", { class: "outcome" }, h("span", { class: "mono", text: "→ " }), tx(item.outcome)) : null,
       item.relevance ? h("p", { class: "muted", text: tx(item.relevance) }) : null,
@@ -194,7 +195,7 @@
   }
   function cefrBar(level) {
     const steps = ["A1", "A2", "B1", "B2", "C1", "C2"];
-    return h("ol", { class: "cefr", "aria-label": ui("cefr") + " " + level }, steps.map((s) => h("li", { class: s === level ? "on" : "", "aria-current": s === level ? "true" : false, text: s })));
+    return h("ol", { class: "cefr", "aria-label": ui("cefr") + " " + level }, steps.map((s) => h("li", { class: s === level ? "on" : steps.indexOf(s) < steps.indexOf(level) ? "done" : "", "aria-current": s === level ? "true" : false, text: s })));
   }
   function languagesBlock() {
     return h("div", { class: "lang-grid" }, P.languages.map((l) => h("div", { class: "lang-card reveal" },
@@ -214,15 +215,6 @@
     const typed = h("span", { class: "typed", "aria-hidden": "true" });
     const canvas = h("canvas", { class: "net", "aria-hidden": "true" });
     const art = h("img", { class: "hero-art", src: "assets/neural-net.svg", alt: lang === "de" ? "Abstraktes neuronales Netz mit einem hervorgehobenen Pfad" : "Abstract neural network with one highlighted path", width: "640", height: "520" });
-    const quoteBox = h("figure", { class: "hero-quote", "aria-live": "polite" });
-    function showQuote() {
-      const q = P.quotes[quoteIndex];
-      quoteBox.textContent = "";
-      quoteBox.append(h("blockquote", { text: "„".slice(0, 0) + tx(q.text) }), h("figcaption", null, q.author + ", " + q.work + " · ", h("span", { class: "muted", text: tx(q.note) })));
-    }
-    showQuote();
-    const nextBtn = h("button", { class: "btn icon-btn", type: "button", "aria-label": ui("nextQuote"), onclick: () => { quoteIndex = (quoteIndex + 1) % P.quotes.length; showQuote(); } }, "›");
-    const prevBtn = h("button", { class: "btn icon-btn", type: "button", "aria-label": ui("prevQuote"), onclick: () => { quoteIndex = (quoteIndex + P.quotes.length - 1) % P.quotes.length; showQuote(); } }, "‹");
     const s = h("section", { id: "top", class: "hero", "aria-labelledby": "hero-h" },
       canvas,
       h("div", { class: "hero-inner" },
@@ -233,11 +225,9 @@
           h("p", { class: "hero-typed mono" }, "> ", typed, h("span", { class: "caret", "aria-hidden": "true" })),
           h("p", { class: "lead", text: tx(P.hero.intro) }),
           h("div", { class: "cta" },
-            h("a", { class: "btn primary", href: "#journey", text: ui("cta1") }),
-            h("a", { class: "btn", href: "demos/", text: lang === "de" ? "IT-Projekte (EN)" : "Operations Lab" }),
-            h("a", { class: "btn", href: "triage.html", text: lang === "de" ? "Ticket-Triage testen (EN)" : "Try ticket triage" }),
-            h("a", { class: "btn", href: "#contact", text: ui("cta2") })),
-          h("div", { class: "quote-wrap" }, prevBtn, quoteBox, nextBtn)),
+            h("a", { class: "btn primary", href: "#contact", text: ui("cta2") }),
+            h("a", { class: "btn", href: "#projects", text: T2("See my projects", "Projekte ansehen") }),
+            h("a", { class: "btn", href: "work.html", text: ui("work") }))),
         h("div", { class: "hero-art-wrap" }, art)));
     queueMicrotask(() => {
       netStop = initNet(canvas);
@@ -273,8 +263,7 @@
     P.timeline.forEach((t) => {
       const body = h("div", { class: "tl-body" },
         h("p", { class: "mono tl-when", text: tx(t.when) }),
-        h("h3", { text: tx(t.title) }),
-        h("p", { class: "org", text: t.org }),
+        h("div", null, h("h3", { text: tx(t.title) }), h("p", { class: "org", text: tx(t.org) })),
         t.link ? h("a", { class: "text-link", href: t.link, text: ui("explore") + " →" }) : null);
       ol.append(h("li", { class: "tl-item reveal " + t.kind + " " + t.state }, h("span", { class: "tl-dot", "aria-hidden": "true" }), body));
     });
@@ -293,7 +282,7 @@
       { href: "bucket-list.html", key: "bucket", n: P.bucket.length, text: T2("What I plan to do and achieve in 2027.", "Was ich mir für 2027 vorgenommen habe.") }
     ];
     s.append(h("div", { class: "grid-4" }, cats.map((c) => h("a", { class: "card cat reveal", href: c.href },
-      h("span", { class: "mono card-idx", text: String(c.n).padStart(2, "0") }), h("h3", { text: ui(c.key) }), h("p", { text: c.text }), h("span", { class: "text-link", text: ui("explore") + " →" })))));
+      h("span", { class: "mono card-idx", text: String(c.n).padStart(2, "0") }), h("h3", { text: ui(c.key === "bucket" ? "bucketTitle" : c.key) }), h("p", { text: c.text }), h("span", { class: "text-link", text: ui("explore") + " →" })))));
     return s;
   }
   function T2(en, de) { return lang === "de" ? de : en; }
@@ -315,7 +304,7 @@
     function renderDetail(g) {
       detail.textContent = "";
       if (!current) return;
-      detail.append(h("p", { class: "mono", text: tx(g.label) }), h("h3", { text: tx(current.name) }), h("p", { text: tx(current.use) }));
+      append(detail, [h("p", { class: "mono", text: tx(g.label) }), h("h3", { text: tx(current.name) }), current.use ? h("p", { text: tx(current.use) }) : null]);
     }
     function renderTabs() {
       tabs.textContent = "";
@@ -349,12 +338,15 @@
       g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
       nodes.push(g); svg.append(g);
     });
-    text.append(h("p", { class: "muted", text: ui("flowHint") }));
+    nodes[0].classList.add("on"); nodes[0].setAttribute("aria-pressed", "true");
+    text.append(h("h4", { text: tx(P.flow[0].name) }), h("p", { text: tx(P.flow[0].text) }));
     wrap.append(svg, text);
     return wrap;
   }
-  function projectsSection() {
-    const s = section("projects", "06", ui("projectsTitle"));
+  function projectsSection(withDemos) {
+    const s = section("projects", "06", ui(withDemos ? "projectsAll" : "projectsTitle"));
+    if (withDemos) s.append(h("div", { class: "grid-2 demos" }, P.projects.demos.map((d) => h("article", { class: "card reveal" },
+      h("h3", { text: tx(d.title) }), h("p", { class: "mono", text: d.meta }), h("p", { text: tx(d.text) }), h("a", { class: "text-link", href: d.href, text: tx(d.link) + " →" })))));
     const { capstone, thesis } = P.projects;
     const u = safeURL(thesis.url);
     s.append(h("div", { class: "grid-2" },
@@ -366,14 +358,16 @@
     const s = section("goals", "07", ui("directionTitle"));
     s.append(h("p", { class: "lead", text: tx(P.direction.statement) }));
     const d = P.direction;
-    s.append(h("div", { class: "grid-3" },
-      goalCard("shortTerm", d.shortTerm, false), goalCard("mediumTerm", d.mediumTerm, true), goalCard("longTerm", d.longTerm, true)));
-    s.append(h("h3", { class: "sub", text: ui("ventureTitle") }),
-      h("div", { class: "grid-3" }, P.venture.map((v) => h("article", { class: "card reveal" }, h("span", { class: "badge", text: tx(v.status) }), h("h3", { text: tx(v.title) }), h("p", { text: tx(v.text) })))));
+    s.append(h("ol", { class: "roadmap" }, ["shortTerm", "mediumTerm", "longTerm"].map((key) => goalCard(key, d))));
     return s;
   }
-  function goalCard(key, text, placeholder) {
-    return h("article", { class: "card reveal" + (placeholder ? " placeholder" : "") }, h("p", { class: "mono", text: ui(key) }), h("p", { text: tx(text) }), placeholder ? h("span", { class: "badge", text: ui("placeholder") }) : null);
+  function goalCard(key, d) {
+    return h("li", { class: "goal reveal" + (key === "shortTerm" ? " current" : "") },
+      h("p", { class: "goal-when mono", text: tx(d.when[key]) }),
+      h("div", { class: "card" },
+        h("h3", { text: ui(key) }),
+        h("p", { text: tx(d[key]) }),
+        h("ul", { class: "goal-focus" }, d.focus[key].map((f) => h("li", { text: tx(f) })))));
   }
   function bucketList(full) {
     let saved = {};
@@ -398,19 +392,13 @@
     update();
     return frag;
   }
-  function bucketSection() {
-    const s = section("bucket", "08", ui("bucket"));
-    s.append(bucketList());
-    s.append(h("a", { class: "text-link", href: "bucket-list.html", text: ui("viewAll") + " →" }));
-    return s;
-  }
   function languagesSection() {
-    const s = section("languages", "09", ui("languagesTitle"));
+    const s = section("languages", "08", ui("languagesTitle"));
     s.append(languagesBlock());
     return s;
   }
   function contactSection() {
-    const s = section("contact", "10", ui("contactTitle"));
+    const s = section("contact", "09", ui("contactTitle"));
     s.append(h("p", { text: ui("contactNote") }));
     const rows = [
       h("div", null, h("dt", { text: "LinkedIn" }), h("dd", null, extLink(P.contact.linkedin, "linkedin.com/in/rehaan-rithwan"))),
@@ -418,7 +406,7 @@
       h("div", { class: P.contact.email ? "" : "placeholder" }, h("dt", { text: ui("emailLabel") }), h("dd", null, P.contact.email ? h("a", { href: "mailto:" + P.contact.email, text: P.contact.email }) : ui("emailPlaceholder")))
     ];
     if (P.contact.phone) rows.push(h("div", null, h("dt", { text: T2("Phone", "Telefon") }), h("dd", null, h("a", { href: "tel:" + P.contact.phone.replace(/\s/g, ""), text: P.contact.phone }))));
-    if (P.contact.location) rows.push(h("div", null, h("dt", { text: T2("Location", "Standort") }), h("dd", { text: P.contact.location })));
+    if (P.contact.location) rows.push(h("div", null, h("dt", { text: T2("Location", "Standort") }), h("dd", { text: tx(P.contact.location) })));
     s.append(h("dl", { class: "contact-list" }, rows));
     return s;
   }
@@ -441,7 +429,7 @@
     main.append(skillsSection());
   }
   function renderBucket(main) {
-    main.append(pageHero(ui("bucket"), T2("Concrete plans for 2027.", "Konkrete Pläne für 2027.")));
+    main.append(pageHero(ui("bucketTitle"), T2("Concrete plans for 2027.", "Konkrete Pläne für 2027.")));
     main.append(bucketList());
     main.append(h("h2", { class: "sub", text: ui("ventureTitle") }), h("div", { class: "grid-3" }, P.venture.map((v) => h("article", { class: "card reveal" }, h("span", { class: "badge", text: tx(v.status) }), h("h3", { text: tx(v.title) }), h("p", { text: tx(v.text) })))));
   }
@@ -450,10 +438,10 @@
   function printSheet() {
     const s = h("section", { id: "print-sheet", class: "print-only", "aria-hidden": "true" });
     s.append(h("h1", { text: P.name }), h("p", { class: "ps-head", text: tx(P.hero.headline) }), h("p", { text: tx(P.location) + " · linkedin.com/in/rehaan-rithwan" }));
-    s.append(h("h2", { text: ui("eduShort") }), h("ul", null, P.education.map((e) => h("li", null, h("strong", { text: tx(e.title) }), " – " + e.org + " (" + tx(e.period) + ")"))));
+    s.append(h("h2", { text: ui("eduShort") }), h("ul", null, P.education.map((e) => h("li", null, h("strong", { text: tx(e.title) }), " – " + tx(e.org) + " (" + tx(e.period) + ")"))));
     s.append(h("h2", { text: ui("workShort") }), h("ul", null,
-      P.work.map((e) => h("li", null, h("strong", { text: tx(e.title) }), " – " + e.org + " (" + tx(e.period) + "); " + tx(e.outcome))),
-      P.internships.map((e) => h("li", null, h("strong", { text: tx(e.title) }), " – " + e.org))));
+      P.work.map((e) => h("li", null, h("strong", { text: tx(e.title) }), " – " + tx(e.org) + " (" + tx(e.period) + "); " + tx(e.outcome))),
+      P.internships.map((e) => h("li", null, h("strong", { text: tx(e.title) }), " – " + tx(e.org) + " (" + tx(e.period) + ")"))));
     s.append(h("h2", { text: ui("skillsTitle") }), h("ul", null, P.skills.map((g) => h("li", null, h("strong", { text: tx(g.label) + ": " }), g.items.map((i) => tx(i.name)).join(", ")))));
     s.append(h("h2", { text: ui("gradesTitle") }), h("p", { text: P.grades.map((g) => tx(g.module) + " " + g.grade).join(" · ") + " (" + (lang === "de" ? "ausgewählte Module" : "selected modules") + ")" }));
     s.append(h("h2", { text: ui("languagesTitle") }), h("p", { text: P.languages.map((l) => tx(l.name) + " " + (l.level === "native" ? ui("native") : l.level)).join(" · ") }));
@@ -481,7 +469,7 @@
     buildHeader(); buildFooter();
     const main = doc.querySelector("#main"); main.textContent = "";
     if (page === "home") {
-      main.append(heroSection(), aboutSection(), principlesSection(), journeySection(), categoriesSection(), skillsSection(), projectsSection(), goalsSection(), bucketSection(), languagesSection(), contactSection());
+      main.append(heroSection(), aboutSection(), principlesSection(), journeySection(), categoriesSection(), skillsSection(), projectsSection(true), goalsSection(), languagesSection(), contactSection());
     } else if (page === "education") renderEducation(main);
     else if (page === "internships") renderInternships(main);
     else if (page === "work") renderWork(main);
