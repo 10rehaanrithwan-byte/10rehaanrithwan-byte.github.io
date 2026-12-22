@@ -82,7 +82,7 @@
       },
       education: {
         title: T("Colleges and studies | Rehaan Rithwan", "Hochschulen und Studium | Rehaan Rithwan"),
-        desc: T("WHZ Zwickau, IBSU Tbilisi (planned) and Chitkara University: the academic path of Rehaan Rithwan.", "WHZ Zwickau, IBSU Tiflis (geplant) und Chitkara University: der akademische Weg von Rehaan Rithwan.")
+        desc: T("WHZ Zwickau, IBSU Tbilisi (in progress) and Chitkara University: the academic path of Rehaan Rithwan.", "WHZ Zwickau, IBSU Tiflis (laufend) und Chitkara University: der akademische Weg von Rehaan Rithwan.")
       },
       internships: {
         title: T("Internships | Rehaan Rithwan", "Praktika | Rehaan Rithwan"),
@@ -149,7 +149,7 @@
       { title: T("Discipline", "Disziplin"), text: T("I value repeatable work. In my IT administration role I scripted recurring tasks such as access control, backups and error logging in Python.", "Ich schätze wiederholbare Arbeit. In meiner Rolle als IT-Administrator habe ich wiederkehrende Aufgaben wie Zugriffskontrolle, Backups und Fehlerprotokollierung mit Python automatisiert.") },
       { title: T("Clarity", "Klarheit"), text: T("I want processes to be understandable. My master's thesis preparation focuses on business process patterns.", "Ich möchte, dass Prozesse verständlich sind. Die Vorbereitung meiner Masterarbeit beschäftigt sich mit Geschäftsprozessmustern.") },
       { title: T("Service", "Dienst"), text: T("I want technology to take routine effort off people. My automation work aimed at reducing administrative effort.", "Technik soll Menschen Routinearbeit abnehmen. Meine Automatisierungsarbeit zielte darauf, den Verwaltungsaufwand zu senken.") },
-      { title: T("Steady improvement", "Stetige Verbesserung"), text: T("I keep building on what I know: from IT administration to a master's degree in management and IT, with a partner semester planned and German study ongoing.", "Ich baue laufend auf meinem Wissen auf: von der IT-Administration zum Master in Management und IT, mit geplantem Partnersemester und fortlaufendem Deutschlernen.") }
+      { title: T("Steady improvement", "Stetige Verbesserung"), text: T("I keep building on what I know: from IT administration to a master's degree in management and IT, including a partner semester at IBSU. I also continue to study German.", "Ich baue laufend auf meinem Wissen auf: von der IT-Administration zum Master in Management und IT, mit einem Partnersemester an der IBSU. Außerdem lerne ich weiterhin Deutsch.") }
     ],
 
     education: [
@@ -164,12 +164,12 @@
           T("Master's thesis in preparation, supervised by Prof. Ralf Laue.", "Masterarbeit in Vorbereitung, betreut von Prof. Ralf Laue.")
         ] },
       { id: "ibsu", kind: "college",
-        period: T("Oct 2026 - Feb 2027 (planned)", "Okt 2026 - Feb 2027 (geplant)"),
+        period: T("Oct 2026 - Feb 2027", "Okt 2026 - Feb 2027"),
         title: T("Partner semester (double-degree programme)", "Partnersemester (Doppelabschluss-Programm)"),
         org: "International Black Sea University (IBSU), Tbilisi, Georgia",
-        status: T("Planned", "Geplant"),
+        status: T("In progress", "Laufend"),
         points: [
-          T("Planned stay from October 2026 to February 2027; exact dates still to be confirmed.", "Geplanter Aufenthalt von Oktober 2026 bis Februar 2027; genaue Termine stehen noch aus."),
+          T("My partner semester runs from October 2026 to February 2027.", "Mein Partnersemester läuft von Oktober 2026 bis Februar 2027."),
           T("Part of the double-degree programme with WHZ.", "Teil des Doppelabschluss-Programms mit der WHZ.")
         ] },
       { id: "chitkara", kind: "college",
@@ -195,8 +195,8 @@
       { when: "2023", title: T("B.Tech. completed, capstone on infrastructure automation", "B.Tech. abgeschlossen, Abschlussprojekt zur Infrastruktur-Automatisierung"), org: "Chitkara University", kind: "college", state: "done" },
       { when: "Aug 2023 - Dec 2024", title: T("IT Administrator", "IT-Administrator"), org: "Health & Happiness, Gurugram", kind: "work", state: "done", link: "work.html" },
       { when: "Sep 2025", title: T("Start of M.Sc. Management and Information Technology", "Beginn M.Sc. Management und Informationstechnologie"), org: "WHZ Zwickau", kind: "college", state: "done", link: "education.html" },
+      { when: T("Oct 2026 - Feb 2027", "Okt 2026 - Feb 2027"), title: T("Partner semester (in progress)", "Partnersemester (laufend)"), org: "IBSU Tbilisi", kind: "college", state: "current", link: "education.html" },
       { when: "Dec 2026", title: T("45 ECTS completed", "45 ECTS abgeschlossen"), org: "WHZ Zwickau", kind: "college", state: "done" },
-      { when: "Oct 2026 - Feb 2027", title: T("Partner semester (planned)", "Partnersemester (geplant)"), org: "IBSU Tbilisi", kind: "college", state: "planned", link: "education.html" },
       { when: "2027", title: T("Master's thesis (in preparation)", "Masterarbeit (in Vorbereitung)"), org: "WHZ Zwickau", kind: "college", state: "planned" },
       { when: "Sep 2027", title: T("Expected completion of the master's degree", "Voraussichtlicher Masterabschluss"), org: "WHZ Zwickau", kind: "college", state: "planned" }
     ],
@@ -306,7 +306,7 @@
     /* REVIEW: proposed list, confirm and extend. Items 7-8 are placeholders. */
     bucket: [
       { id: "b1", text: T("Sign a Werkstudent contract in IT operations, automation or process management.", "Einen Werkstudentenvertrag im IT-Betrieb, in der Automatisierung oder im Prozessmanagement unterschreiben."), status: T("Active search", "Aktive Suche") },
-      { id: "b2", text: T("Complete the partner semester at IBSU in Tbilisi (October 2026 - February 2027).", "Das Partnersemester an der IBSU in Tiflis abschließen (Oktober 2026 - Februar 2027)."), status: T("Planned", "Geplant") },
+      { id: "b2", text: T("Complete the partner semester at IBSU in Tbilisi (October 2026 - February 2027).", "Das Partnersemester an der IBSU in Tiflis abschließen (Oktober 2026 - Februar 2027)."), status: T("In progress", "Laufend") },
       { id: "b3", text: T("Make solid progress on the master's thesis on the BPM pattern collection.", "Mit der Masterarbeit zur BPM-Mustersammlung gut vorankommen."), status: T("In preparation", "In Vorbereitung") },
       { id: "b4", text: T("Improve my German beyond level B1.", "Mein Deutsch über das Niveau B1 hinaus verbessern."), status: T("Ongoing", "Laufend") },
       { id: "b5", text: T("Build and publish one small IT automation or monitoring project on GitHub.", "Ein kleines IT-Automatisierungs- oder Monitoring-Projekt auf GitHub aufbauen und veröffentlichen."), status: T("Idea", "Idee") },
