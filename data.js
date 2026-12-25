@@ -11,7 +11,7 @@
 
   window.PROFILE = {
     name: "Rehaan Rithwan",
-    updated: "2026-12-22",
+    updated: "2026-12-25",
     location: T("Chemnitz, Germany", "Chemnitz, Deutschland"),
     siteUrl: "https://10rehaanrithwan-byte.github.io/",
 
@@ -111,8 +111,8 @@
       paragraphs: [
         T("I am a master's student in Management and Information Technology at Westsächsische Hochschule Zwickau and live in Chemnitz. Before my master's degree I worked as an IT administrator in India, where I automated recurring tasks with Python and administered Linux and Windows servers.",
           "Ich studiere Management und Informationstechnologie (M.Sc.) an der Westsächsischen Hochschule Zwickau und lebe in Chemnitz. Vor dem Master arbeitete ich als IT-Administrator in Indien, wo ich wiederkehrende Aufgaben mit Python automatisierte und Linux- und Windows-Server betreute."),
-        T("Today I connect that practical background with business process management, process mining and AI-supported automation. I am looking for a Werkstudent position in IT operations, automation or process management in Germany.",
-          "Heute verbinde ich diesen praktischen Hintergrund mit Geschäftsprozessmanagement, Process Mining und KI-gestützter Automatisierung. Ich suche eine Werkstudentenstelle im IT-Betrieb, in der Automatisierung oder im Prozessmanagement in Deutschland.")
+        T("Today I connect that practical background with business process management, process mining and AI-supported automation. I am looking for a Werkstudent position or internship in IT operations, automation or process management in Chemnitz, Dresden, Leipzig or remote.",
+          "Heute verbinde ich diesen praktischen Hintergrund mit Geschäftsprozessmanagement, Process Mining und KI-gestützter Automatisierung. Ich suche eine Werkstudentenstelle oder ein Praktikum im IT-Betrieb, in der Automatisierung oder im Prozessmanagement in Chemnitz, Dresden, Leipzig oder remote.")
       ],
       /* REVIEW: proposed personality description - confirm or edit */
       personality: [
@@ -129,7 +129,7 @@
         text: T("What stands in the way becomes the way.", "Was im Weg steht, wird zum Weg."),
         author: "Marcus Aurelius", work: "Meditations 5.20",
         note: T("Paraphrase of the passage, not a literal translation.", "Sinngemäße Wiedergabe der Stelle, keine wörtliche Übersetzung."),
-        example: T("Studying in Germany means working in a second language. I keep improving my German, currently at level B1.", "Ein Studium in Deutschland bedeutet, in einer Fremdsprache zu arbeiten. Ich verbessere mein Deutsch laufend, derzeit auf Niveau B1.") },
+        example: T("Studying in Germany means working in a second language. I keep improving my German: I am certified at level A2 and preparing for B1.", "Ein Studium in Deutschland bedeutet, in einer Fremdsprache zu arbeiten. Ich verbessere mein Deutsch laufend: Ich habe ein A2-Zertifikat und bereite mich auf B1 vor.") },
       { id: "q2",
         text: T("Waste no more time arguing about what a good man should be. Be one.", "Verschwende keine Zeit mehr mit Streit darüber, wie ein guter Mensch sein soll. Sei es."),
         author: "Marcus Aurelius", work: "Meditations 10.16",
@@ -144,7 +144,7 @@
 
     principles: [
       { title: T("Discipline", "Disziplin"), text: T("I value repeatable work. In my IT administration role I scripted recurring tasks such as access control, backups and error logging in Python.", "Ich schätze wiederholbare Arbeit. In meiner Rolle als IT-Administrator habe ich wiederkehrende Aufgaben wie Zugriffskontrolle, Backups und Fehlerprotokollierung mit Python automatisiert.") },
-      { title: T("Clarity", "Klarheit"), text: T("I want processes to be understandable. My master's thesis preparation focuses on business process patterns.", "Ich möchte, dass Prozesse verständlich sind. Die Vorbereitung meiner Masterarbeit beschäftigt sich mit Geschäftsprozessmustern.") },
+      { title: T("Clarity", "Klarheit"), text: T("I want processes to be understandable. My master's thesis focuses on business process model patterns.", "Ich möchte, dass Prozesse verständlich sind. Meine Masterarbeit beschäftigt sich mit Mustern in Geschäftsprozessmodellen.") },
       { title: T("Service", "Service"), text: T("I want technology to take routine effort off people. My automation work aimed at reducing administrative effort.", "Technik soll Menschen Routinearbeit abnehmen. Meine Automatisierungsarbeit zielte darauf, den Verwaltungsaufwand zu senken.") },
       { title: T("Steady improvement", "Stetige Verbesserung"), text: T("I keep building on what I know: from IT administration to a master's degree in management and IT, including a partner semester at IBSU. I also continue to study German.", "Ich baue laufend auf meinem Wissen auf: von der IT-Administration zum Master in Management und IT, mit einem Partnersemester an der IBSU. Außerdem lerne ich weiterhin Deutsch.") }
     ],
@@ -158,7 +158,7 @@
         points: [
           T("45 ECTS completed as of 3 December 2026.", "45 ECTS abgeschlossen (Stand 3. Dezember 2026)."),
           T("Double-degree programme with a partner semester in Georgia.", "Doppelabschluss-Programm mit einem Partnersemester in Georgien."),
-          T("Master's thesis in preparation, supervised by Prof. Ralf Laue.", "Masterarbeit in Vorbereitung, betreut von Prof. Ralf Laue.")
+          T("Master's thesis in progress, supervised by Prof. Ralf Laue.", "Masterarbeit in Arbeit, betreut von Prof. Ralf Laue.")
         ] },
       { id: "ibsu", kind: "college",
         period: T("Oct 2026 - Feb 2027", "Okt 2026 - Feb 2027"),
@@ -194,7 +194,7 @@
       { when: "Sep 2025", title: T("Start of M.Sc. Management and Information Technology", "Beginn M.Sc. Management und Informationstechnologie"), org: "WHZ Zwickau", kind: "college", state: "done", link: "education.html" },
       { when: T("Oct 2026 - Feb 2027", "Okt 2026 - Feb 2027"), title: T("Partner semester (in progress)", "Partnersemester (laufend)"), org: T("IBSU Tbilisi", "IBSU Tiflis"), kind: "college", state: "current", link: "education.html" },
       { when: T("Dec 2026", "Dez 2026"), title: T("45 ECTS completed", "45 ECTS abgeschlossen"), org: "WHZ Zwickau", kind: "college", state: "done" },
-      { when: "2027", title: T("Master's thesis (in preparation)", "Masterarbeit (in Vorbereitung)"), org: "WHZ Zwickau", kind: "college", state: "planned" },
+      { when: "2026 - 2027", title: T("Master's thesis (in progress)", "Masterarbeit (laufend)"), org: "WHZ Zwickau", kind: "college", state: "current" },
       { when: "Sep 2027", title: T("Expected completion of the master's degree", "Voraussichtlicher Masterabschluss"), org: "WHZ Zwickau", kind: "college", state: "planned" }
     ],
 
@@ -227,6 +227,7 @@
       { cat: "programming", label: T("Programming", "Programmierung"), items: [
         { name: "Python", use: T("Access-control, backup and error-logging scripts as IT Administrator; Bachelor's capstone; module Applied Programming (2.3).", "Skripte für Zugriffskontrolle, Backups und Fehlerprotokollierung als IT-Administrator; Bachelor-Abschlussprojekt; Modul Angewandte Programmierung (2,3).") },
         { name: "SQL", use: T("SQL database management as IT Administrator; MySQL and PostgreSQL in the Bachelor's capstone.", "Verwaltung von SQL-Datenbanken als IT-Administrator; MySQL und PostgreSQL im Bachelor-Abschlussprojekt.") },
+        { name: "JavaScript", use: T("Interactive demos on this site, including the ticket triage lab and Operations Lab.", "Interaktive Demos auf dieser Website, darunter Ticket-Triage und Operations Lab.") },
         { name: "Java" },
         { name: "HTML/CSS", use: T("Internal admin interfaces as IT Administrator; this portfolio.", "Interne Verwaltungsoberflächen als IT-Administrator; dieses Portfolio.") },
         { name: "VBA" }
@@ -245,7 +246,8 @@
       { cat: "tools", label: T("Tools and methods", "Werkzeuge und Methoden"), items: [
         { name: "Git", use: T("Version control for this portfolio on GitHub.", "Versionsverwaltung dieses Portfolios auf GitHub.") },
         { name: "REST APIs", use: T("Connected external services as IT Administrator.", "Anbindung externer Dienste als IT-Administrator.") },
-        { name: "KNIME" },
+        { name: "KNIME", use: T("Airbnb market dashboard.", "Airbnb-Marktdashboard.") },
+        { name: "pandas", use: T("Data cleaning in the One Health course project.", "Datenbereinigung im One-Health-Kursprojekt.") },
         { name: "BPMN", use: T("Process modelling notation central to my master's studies and thesis topic.", "Prozessmodellierungs-Notation, zentral für Studium und Thema der Masterarbeit.") }
       ] },
       { cat: "academic", label: T("Academic and management interests", "Akademische und Management-Interessen"), items: [
@@ -253,7 +255,7 @@
         { name: T("Change management", "Change Management"), use: T("Module grade 1.3.", "Modulnote 1,3.") },
         { name: T("Risk management", "Risikomanagement"), use: T("Module grade 2.0.", "Modulnote 2,0.") },
         { name: T("Business information systems", "Betriebliche Informationssysteme"), use: T("Module grade 2.0.", "Modulnote 2,0.") },
-        { name: "Process mining", use: T("Area of interest and future direction.", "Interessengebiet und künftige Richtung.") },
+        { name: "Process mining", use: T("Process mining demo on this site; area of interest and future direction.", "Process-Mining-Demo auf dieser Website; Interessengebiet und künftige Richtung.") },
         { name: T("Artificial intelligence and automation", "Künstliche Intelligenz und Automatisierung"), use: T("Evaluated AI tools during my internship; automation experience from IT administration.", "KI-Werkzeuge im Praktikum bewertet; Automatisierungserfahrung aus der IT-Administration.") }
       ] }
     ],
@@ -298,9 +300,9 @@
         text: T("IT infrastructure automation using Python, virtual servers, MySQL and PostgreSQL.", "Automatisierung von IT-Infrastruktur mit Python, virtuellen Servern, MySQL und PostgreSQL.")
       },
       thesis: {
-        title: T("Master's thesis (in preparation)", "Masterarbeit (in Vorbereitung)"),
+        title: T("Master's thesis (in progress)", "Masterarbeit (laufend)"),
         meta: T("WHZ Zwickau, supervisor Prof. Ralf Laue", "WHZ Zwickau, Betreuer Prof. Ralf Laue"),
-        text: T("Planned topic: extension of the BPM pattern collection at bpmpatterns.org. The work is in preparation; there are no research results or publications yet.", "Geplantes Thema: Erweiterung der BPM-Mustersammlung auf bpmpatterns.org. Die Arbeit ist in Vorbereitung; es gibt noch keine Forschungsergebnisse oder Veröffentlichungen."),
+        text: T("I find and review new business process model patterns to extend the collection at bpmpatterns.org. There are no research results or publications yet. I also share a “Pattern of the Week” on LinkedIn.", "Ich suche und prüfe neue Muster für Geschäftsprozessmodelle, um die Sammlung auf bpmpatterns.org zu erweitern. Es gibt noch keine Forschungsergebnisse oder Veröffentlichungen. Auf LinkedIn teile ich außerdem ein „Pattern of the Week“."),
         url: "https://bpmpatterns.org/",
         link: T("Visit bpmpatterns.org", "bpmpatterns.org besuchen")
       }
@@ -341,17 +343,17 @@
     bucket: [
       { id: "b1", text: T("Sign a Werkstudent contract in IT operations, automation or process management.", "Einen Werkstudentenvertrag im IT-Betrieb, in der Automatisierung oder im Prozessmanagement unterschreiben."), status: T("Active search", "Aktive Suche") },
       { id: "b2", text: T("Complete the partner semester at IBSU in Tbilisi (October 2026 - February 2027).", "Das Partnersemester an der IBSU in Tiflis abschließen (Oktober 2026 - Februar 2027)."), status: T("In progress", "Laufend") },
-      { id: "b3", text: T("Make solid progress on the master's thesis on the BPM pattern collection.", "Mit der Masterarbeit zur BPM-Mustersammlung gut vorankommen."), status: T("In preparation", "In Vorbereitung") },
-      { id: "b4", text: T("Improve my German beyond level B1.", "Mein Deutsch über das Niveau B1 hinaus verbessern."), status: T("Ongoing", "Laufend") },
-      { id: "b5", text: T("Build and publish one small IT automation or monitoring project on GitHub.", "Ein kleines IT-Automatisierungs- oder Monitoring-Projekt auf GitHub aufbauen und veröffentlichen."), status: T("Idea", "Idee") },
+      { id: "b3", text: T("Make solid progress on the master's thesis on the BPM pattern collection.", "Mit der Masterarbeit zur BPM-Mustersammlung gut vorankommen."), status: T("In progress", "Laufend") },
+      { id: "b4", text: T("Reach level B1 in German.", "In Deutsch das Niveau B1 erreichen."), status: T("Ongoing", "Laufend") },
+      { id: "b5", text: T("Build and publish one small IT automation or monitoring project on GitHub.", "Ein kleines IT-Automatisierungs- oder Monitoring-Projekt auf GitHub aufbauen und veröffentlichen."), status: T("Done", "Erledigt") },
       { id: "b6", text: T("Complete the formation of my company in Chemnitz.", "Die Gründung meines Unternehmens in Chemnitz abschließen."), status: T("In progress", "In Arbeit") },
       { id: "b7", text: T("Volunteer with a non-profit organisation, ideally using my IT and data skills.", "Mich ehrenamtlich in einer gemeinnützigen Organisation engagieren, am liebsten mit meinen IT- und Datenkenntnissen."), status: T("Interest", "Interesse") },
       { id: "b8", text: T("Settle the planting plan for the apple orchard in India: variety, rootstock and supplier.", "Den Pflanzplan für die Apfelplantage in Indien festlegen: Sorte, Unterlage und Lieferant."), status: T("Early planning", "Frühe Planung") }
     ],
 
     languages: [
-      { name: T("English", "Englisch"), level: "B2" },
-      { name: T("German", "Deutsch"), level: "B1" },
+      { name: T("English", "Englisch"), level: "C1" },
+      { name: T("German", "Deutsch"), level: "A2" },
       { name: T("Hindi", "Hindi"), level: "native" }
     ],
 
