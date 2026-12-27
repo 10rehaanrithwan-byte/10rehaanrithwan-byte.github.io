@@ -9,9 +9,19 @@
   "use strict";
   const T = (en, de) => ({ en, de });
 
+  const quickstart = {
+    title: "n8n Quickstart",
+    issuer: "n8n",
+    type: T("Certificate of completion", "Abschlusszertifikat"),
+    date: "2026-12-25",
+    href: "https://learn.n8n.io/certificates/1dce37c9465b4c72bf7197a062328f60",
+    link: T("View certificate", "Zertifikat ansehen")
+  };
+
   window.PROFILE = {
+    certificate: quickstart,
     name: "Rehaan Rithwan",
-    updated: "2026-12-25",
+    updated: "2026-12-27",
     location: T("Chemnitz, Germany", "Chemnitz, Deutschland"),
     siteUrl: "https://10rehaanrithwan-byte.github.io/",
 
@@ -51,6 +61,7 @@
       longTerm: T("Long-term goal", "Langfristiges Ziel"),
       ventureTitle: T("Personal goals and venture", "Persönliche Ziele und Vorhaben"),
       languagesTitle: T("Languages", "Sprachen"),
+      certifications: T("Certifications", "Zertifikate"),
       contactTitle: T("Contact", "Kontakt"),
       contactNote: T("No contact form and no tracking. Reach me by email, phone or LinkedIn.", "Kein Kontaktformular und kein Tracking. Sie erreichen mich per E-Mail, Telefon oder LinkedIn."),
       emailLabel: T("Email", "E-Mail"),
@@ -96,7 +107,7 @@
     },
 
     hero: {
-      kicker: T("Open to Werkstudent roles in Germany", "Offen für Werkstudentenstellen in Deutschland"),
+      kicker: T("Open to working student positions in Germany", "Offen für Werkstudentenstellen in Deutschland"),
       headline: T("IT operations, automation and business process management", "IT-Betrieb, Automatisierung und Geschäftsprozessmanagement"),
       intro: T("Master's student and former IT administrator. I connect practical IT operations with business process management, automation and AI.", "Masterstudent und ehemaliger IT-Administrator. Ich verbinde praktischen IT-Betrieb mit Geschäftsprozessmanagement, Automatisierung und KI."),
       typed: [
@@ -111,7 +122,7 @@
       paragraphs: [
         T("I am a master's student in Management and Information Technology at Westsächsische Hochschule Zwickau and live in Chemnitz. Before my master's degree I worked as an IT administrator in India, where I automated recurring tasks with Python and administered Linux and Windows servers.",
           "Ich studiere Management und Informationstechnologie (M.Sc.) an der Westsächsischen Hochschule Zwickau und lebe in Chemnitz. Vor dem Master arbeitete ich als IT-Administrator in Indien, wo ich wiederkehrende Aufgaben mit Python automatisierte und Linux- und Windows-Server betreute."),
-        T("Today I connect that practical background with business process management, process mining and AI-supported automation. I am looking for a Werkstudent position or internship in IT operations, automation or process management in Chemnitz, Dresden, Leipzig or remote.",
+        T("Today I connect that practical background with business process management, process mining and AI-supported automation. I am looking for a working student position or internship in IT operations, automation or process management in Chemnitz, Dresden, Leipzig or remote.",
           "Heute verbinde ich diesen praktischen Hintergrund mit Geschäftsprozessmanagement, Process Mining und KI-gestützter Automatisierung. Ich suche eine Werkstudentenstelle oder ein Praktikum im IT-Betrieb, in der Automatisierung oder im Prozessmanagement in Chemnitz, Dresden, Leipzig oder remote.")
       ],
       /* REVIEW: proposed personality description - confirm or edit */
@@ -127,17 +138,17 @@
     quotes: [
       { id: "q1",
         text: T("What stands in the way becomes the way.", "Was im Weg steht, wird zum Weg."),
-        author: "Marcus Aurelius", work: "Meditations 5.20",
+        author: "Marcus Aurelius", work: T("Meditations 5.20", "Selbstbetrachtungen 5.20"),
         note: T("Paraphrase of the passage, not a literal translation.", "Sinngemäße Wiedergabe der Stelle, keine wörtliche Übersetzung."),
         example: T("Studying in Germany means working in a second language. I keep improving my German: I am certified at level A2 and preparing for B1.", "Ein Studium in Deutschland bedeutet, in einer Fremdsprache zu arbeiten. Ich verbessere mein Deutsch laufend: Ich habe ein A2-Zertifikat und bereite mich auf B1 vor.") },
       { id: "q2",
         text: T("Waste no more time arguing about what a good man should be. Be one.", "Verschwende keine Zeit mehr mit Streit darüber, wie ein guter Mensch sein soll. Sei es."),
-        author: "Marcus Aurelius", work: "Meditations 10.16",
+        author: "Marcus Aurelius", work: T("Meditations 10.16", "Selbstbetrachtungen 10.16"),
         note: T("Common English rendering of the passage.", "Gängige englische Fassung der Stelle; deutsche Fassung: eigene Übersetzung."),
         example: T("In IT administration I focused on doing recurring work reliably: Python scripts for access control, backups and error logging.", "In der IT-Administration kam es mir darauf an, wiederkehrende Arbeit zuverlässig zu erledigen: Python-Skripte für Zugriffskontrolle, Backups und Fehlerprotokollierung.") },
       { id: "q3",
         text: T("It is not that we have a short time to live, but that we waste a lot of it.", "Nicht dass wir wenig Zeit hätten, ist das Problem, sondern dass wir viel davon verschwenden."),
-        author: "Seneca", work: "On the Shortness of Life 1.3",
+        author: "Seneca", work: T("On the Shortness of Life 1.3", "Von der Kürze des Lebens 1.3"),
         note: T("Common English translation of the passage.", "Gängige englische Übersetzung der Stelle; deutsche Fassung: eigene Übersetzung."),
         example: T("Automation was my answer to wasted time: I estimate that my scripts reduced administrative effort by about 30% (personal estimate).", "Automatisierung war meine Antwort auf verschwendete Zeit: Ich schätze, dass meine Skripte den Verwaltungsaufwand um etwa 30 % senkten (persönliche Schätzung).") }
     ],
@@ -280,19 +291,19 @@
           link: T("Open the demo (German)", "Demo öffnen") },
         { title: T("Process mining demo", "Process-Mining-Demo"), meta: "Python, JavaScript", href: "demos/process.html",
           text: T("Finds where IT requests wait the longest, using a synthetic event log, and simulates how faster assignment would shorten the wait.", "Zeigt anhand eines synthetischen Ereignisprotokolls, wo IT-Anfragen am längsten warten, und simuliert, wie eine schnellere Zuweisung die Wartezeit verkürzt."),
-          link: T("Open the simulation", "Simulation öffnen") },
+          link: T("Open the simulation (German)", "Simulation öffnen") },
         { title: T("One Health early warning system: data pre-processing", "One-Health-Frühwarnsystem: Datenaufbereitung"), meta: "Python, pandas · IBSU", href: "https://www.linkedin.com/in/rehaan-rithwan/details/projects/",
           text: T("Course project in Artificial Intelligence Applications. I checked a 2013 household survey from Mambwe District, Zambia, for data-quality errors and built a reproducible cleaning script with an issue log.", "Kursprojekt im Fach Artificial Intelligence Applications. Ich habe eine Haushaltsbefragung von 2013 aus dem Distrikt Mambwe in Sambia auf Datenfehler geprüft und ein reproduzierbares Bereinigungsskript mit Fehlerprotokoll erstellt."),
           link: T("Details on LinkedIn", "Details auf LinkedIn") },
         { title: T("Airbnb market dashboard", "Airbnb-Marktdashboard"), meta: "KNIME", href: "https://www.linkedin.com/in/rehaan-rithwan/details/projects/",
           text: T("An interactive dashboard for short-term rentals in the Big Bear and Joshua Tree area of California. It compares revenue, occupancy, nightly rates, property prices and amenities.", "Ein interaktives Dashboard für Kurzzeitvermietungen in der Region Big Bear und Joshua Tree in Kalifornien. Es vergleicht Umsatz, Auslastung, Übernachtungspreise, Immobilienpreise und Ausstattung."),
           link: T("Details on LinkedIn", "Details auf LinkedIn") },
-        { title: T("AI tools and leadership in remote teams", "KI-Tools und Führung in Remote-Teams"), meta: "Desk Research · IBSU", href: "https://www.linkedin.com/in/rehaan-rithwan/details/projects/",
+        { title: T("AI tools and leadership in remote teams", "KI-Tools und Führung in Remote-Teams"), meta: T("Desk research · IBSU", "Literaturrecherche · IBSU"), href: "https://www.linkedin.com/in/rehaan-rithwan/details/projects/",
           text: T("Group project for the Leadership Strategies course. I led the question of which team leadership functions AI tools take over or support in remote teams, based on Hill's Team Leadership Model.", "Gruppenprojekt im Kurs Leadership Strategies. Ich habe die Frage bearbeitet, welche Führungsaufgaben KI-Tools in Remote-Teams übernehmen oder unterstützen, auf Grundlage von Hills Team Leadership Model."),
           link: T("Details on LinkedIn", "Details auf LinkedIn") },
-        { title: T("n8n workflow automation", "n8n-Workflow-Automatisierung"), meta: "n8n, REST API, JavaScript", href: "https://learn.n8n.io/certificates/1dce37c9465b4c72bf7197a062328f60",
+        { title: T("n8n workflow automation", "n8n-Workflow-Automatisierung"), meta: "n8n, REST API, JavaScript", href: quickstart.href,
           text: T("Hands-on exercises from the n8n Quickstart course (n8n Academy). Workflows that fetch sales data from an API, merge and filter it, create CSV reports, send Discord notifications and report errors, plus an AI agent that looks up customer and order data. Built with AI assistance, using demo data.", "Praktische Übungen aus dem Kurs n8n Quickstart (n8n Academy). Workflows, die Verkaufsdaten per API abrufen, zusammenführen und filtern, CSV-Berichte erstellen, Discord-Benachrichtigungen senden und Fehler melden, dazu ein KI-Agent, der Kunden- und Bestelldaten nachschlägt. Mit KI-Unterstützung und Demodaten umgesetzt."),
-          link: T("View the certificate", "Zertifikat ansehen") },
+          link: quickstart.link },
         { title: T("This portfolio website", "Diese Portfolio-Website"), meta: "HTML, CSS, JavaScript", href: "https://github.com/10rehaanrithwan-byte/10rehaanrithwan-byte.github.io",
           text: T("A bilingual website built without frameworks, analytics or cookies, and hosted on GitHub Pages.", "Eine zweisprachige Website ohne Frameworks, Analyse-Tools oder Cookies, gehostet auf GitHub Pages."),
           link: T("View the source", "Quellcode ansehen") }
@@ -313,7 +324,7 @@
 
     direction: {
       statement: T("Explore the intersection of business process management, process mining, automation and artificial intelligence.", "Die Schnittstelle von Geschäftsprozessmanagement, Process Mining, Automatisierung und künstlicher Intelligenz erkunden."),
-      shortTerm: T("Secure a Werkstudent position in IT operations, automation or process management in Germany.", "Eine Werkstudentenstelle im IT-Betrieb, in der Automatisierung oder im Prozessmanagement in Deutschland finden."),
+      shortTerm: T("Secure a working student position in IT operations, automation or process management in Germany.", "Eine Werkstudentenstelle im IT-Betrieb, in der Automatisierung oder im Prozessmanagement in Deutschland finden."),
       mediumTerm: T("Complete my master's degree and move into a full-time role in process automation or IT operations in Germany, where I map how work is done and automate the repetitive parts.", "Mein Masterstudium abschließen und in Deutschland eine Vollzeitstelle in der Prozessautomatisierung oder im IT-Betrieb antreten, in der ich Abläufe aufnehme und wiederkehrende Schritte automatisiere."),
       longTerm: T("Take responsibility for process and automation projects, from the first process model to daily use, and build technology that takes routine work off people.", "Verantwortung für Prozess- und Automatisierungsprojekte übernehmen, vom ersten Prozessmodell bis zum täglichen Einsatz, und Technik entwickeln, die Menschen Routinearbeit abnimmt."),
       /* Roadmap labels shown above and below each goal */
@@ -344,7 +355,7 @@
 
     /* REVIEW: proposed list, confirm and extend. */
     bucket: [
-      { id: "b1", text: T("Sign a Werkstudent contract in IT operations, automation or process management.", "Einen Werkstudentenvertrag im IT-Betrieb, in der Automatisierung oder im Prozessmanagement unterschreiben."), status: T("Active search", "Aktive Suche") },
+      { id: "b1", text: T("Sign a working student contract in IT operations, automation or process management.", "Einen Werkstudentenvertrag im IT-Betrieb, in der Automatisierung oder im Prozessmanagement unterschreiben."), status: T("Active search", "Aktive Suche") },
       { id: "b2", text: T("Complete the partner semester at IBSU in Tbilisi (October 2026 - February 2027).", "Das Partnersemester an der IBSU in Tiflis abschließen (Oktober 2026 - Februar 2027)."), status: T("In progress", "Laufend") },
       { id: "b3", text: T("Make solid progress on the master's thesis on the BPM pattern collection.", "Mit der Masterarbeit zur BPM-Mustersammlung gut vorankommen."), status: T("In progress", "Laufend") },
       { id: "b4", text: T("Reach level B1 in German.", "In Deutsch das Niveau B1 erreichen."), status: T("Ongoing", "Laufend") },
