@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IT restock planner · Rehaan Rithwan</title>
+<meta name="description" content="Change a supplier delay, check stock coverage and review a whole-pack order proposal for four synthetic IT items. Bilingual Operations Lab demo with Python.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e31;--mint:#b6f2cf;--paper:#f4f6f1;--rule:#d6ded8;--green:#107562;--rust:#9c4026;--sub:#49615d}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav,footer{max-width:1160px;margin:auto;padding:0 clamp(14px,5vw,60px)}
+nav,footer,.row,.group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav,footer,.row{justify-content:space-between}
+nav,footer{padding-block:24px;font-size:14px}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--green)}
+h1,h2,h3,p{margin:0}
+header{margin:1vh 0 26px}
+h1{font-size:clamp(2rem,7.2vw,5.25rem);line-height:1.04;letter-spacing:-.065em;margin:8px 0 15px}
+:lang(de) h1{font-size:clamp(1.7rem,6.8vw,4.7rem)}
+h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.14;letter-spacing:-.045em}
+p{color:var(--sub);max-width:72ch}
+small,.tag{font:650 .76rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.065em;color:var(--green)}
+button,.download{font:600 .88rem/1.3 system-ui,sans-serif;color:inherit;cursor:pointer;background:white;border:1px solid #9db3aa;padding:9px 14px;border-radius:22px;text-decoration:none}
+button:hover,.download:hover{background:var(--mint);color:var(--ink)}
+button[aria-pressed=true]:not(.bar,.part),#py{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible{outline:3px solid #2878c6;outline-offset:3px}
+.lang{gap:4px}.lang button{border:0;font-size:.81rem;padding:8px 12px}
+.panel{padding:clamp(18px,3vw,30px);border:1px solid var(--rule);border-radius:24px;background:white}
+.split{display:grid;grid-template-columns:1fr 1.28fr;gap:16px;margin-bottom:16px}
+.controls{display:grid;gap:14px;align-content:center}
+label{font-weight:620;font-size:.95rem}
+output{font-size:1.35rem;letter-spacing:-.04em;color:var(--green);font-weight:720}
+input{cursor:pointer;accent-color:var(--green);margin:0}
+#delay{width:100%;height:24px}
+#inbound{width:20px;height:20px;flex:none}
+.check{display:flex;align-items:center;gap:10px;padding-top:15px;border-top:1px solid var(--rule)}
+#reset{border:none;text-decoration:underline;text-underline-offset:4px;color:var(--sub);padding-inline:6px}
+.note{font-size:.87rem}
+.summary{background:var(--ink);color:white;border-color:var(--ink)}
+.summary small,.summary strong{color:var(--mint)}
+.summary .row{align-items:baseline;gap:6px}
+.summary strong{font-size:clamp(2.6rem,4.6vw,4.2rem);letter-spacing:-.065em;line-height:1.14}
+.summary b{font-size:1rem}
+.summary p{color:#d8e6e1;font-size:.87rem;margin-top:8px}
+#chart{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;height:100px;margin-top:13px;border-radius:4px;background:linear-gradient(to bottom,transparent 48%,#ffffff18 48% 49%,transparent 49%)}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100px;border:none;padding:0;background:transparent;color:#d4e5e0;border-radius:4px;font:500 .76rem/1.2 ui-monospace,monospace}
+.bar i{display:block;width:85%;max-width:22px;border-radius:4px 4px 0 0;background:#60837f}
+.bar:hover,.bar:focus-visible{color:white;background:#ffffff1a}
+.bar[aria-pressed=true],.bar:hover{color:var(--mint);font-weight:800}
+.bar[aria-pressed=true] i,.bar:hover i{background:var(--mint)}
+.bar:focus-visible{outline-color:var(--mint)}
+.work{margin-bottom:16px}
+.work>p,.export>p{margin-top:8px}
+#parts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.part{text-align:left;padding:14px;border-radius:14px;border-color:var(--rule);min-width:0}
+.part[aria-pressed=true]{background:#e8f9ef;box-shadow:inset 0 0 0 1px var(--green);border-color:var(--green)}
+.part strong{display:block;font-size:1.6rem;letter-spacing:-.05em;margin:12px 0 2px}
+.part .name{display:flex;align-items:center;gap:8px;font-size:1rem}
+.part svg{width:23px;height:23px;flex-shrink:0;color:var(--green)}
+.part .status{font-size:.8rem;color:var(--green);overflow-wrap:anywhere}
+.part .risk{color:var(--rust)}
+.trace{background:var(--paper);padding:clamp(14px,2.4vw,25px);border-radius:16px}
+.trace h3{letter-spacing:-.03em;font-size:1.2rem}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.fact{display:grid;align-content:start;gap:3px}
+.fact b{font-size:1.19rem;letter-spacing:-.03em}
+.fact span{font-size:.85rem;color:var(--sub)}
+#action{padding-top:13px;margin-top:16px;border-top:1px solid #c8d5cc;font-size:.93rem;font-weight:600;max-width:none;color:var(--ink)}
+#action.risk{color:var(--rust)}
+details{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px}summary{cursor:pointer;font-weight:650}
+details p{margin-top:10px;font-size:.93rem}
+code{font:500 .88rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere;display:block;margin:12px 0 16px;padding:12px 14px;background:var(--paper);border-radius:10px}
+@media(max-width:850px){.split{grid-template-columns:1fr}.facts{gap:12px}#parts{grid-template-columns:1fr 1fr}.part strong{margin-top:5px}}
+@media(max-width:600px){nav,footer{padding-block:16px}.lang{gap:1px}.lang button{padding-inline:9px}.group{gap:6px}.panel{padding:16px;border-radius:18px}.part{padding:11px}.part .name{gap:5px;font-size:.9rem}.part svg{width:18px}.part strong{font-size:1.2rem}.part .status{font-size:.76rem}.facts{grid-template-columns:1fr}.fact{gap:0}.bar{font-size:.68rem}#chart{gap:1px}.summary .row{display:grid}.controls{gap:11px}button,.download{padding:9px 12px}}
+</style>
+</head>
+<body>
+<nav><a href="https://10rehaanrithwan-byte.github.io/demos/">← Operations Lab</a><div class="group lang"><button lang="en" id="en">English</button><button lang="de" id="de">Deutsch</button></div></nav>
+<main>
+<header>
+<small data-i="over">12 / IT procurement · Python</small>
+<h1 data-i="title">IT restock planner</h1>
+<p data-i="intro">A supplier is running late. How much equipment should IT order, and which items could run out before the delivery arrives?</p>
+</header>
+<noscript>Enable JavaScript for this demo. Bitte JavaScript aktivieren.</noscript>
+<div class="split">
+<section class="panel controls">
+<div class="row"><label data-i="delay" for="delay">Supplier delay</label><output id="days" for="delay">3 days</output></div>
+<input id="delay" type="range" min="0" max="14" step="1" value="3">
+<div class="row"><div class="group"><button id="now" data-i="onTime">On time</button><button id="three">+3</button><button id="week">+7</button></div>
+<button data-i="reset" id="reset">Reset</button></div>
+<label class="check"><input type="checkbox" id="inbound" checked><span data-i="inbound">Count confirmed inbound stock</span></label>
+<p class="note" data-i="help">Switch this off to see what happens if earlier shipments also arrive too late.</p>
+</section>
+<section class="panel summary">
+<small data-i="proposal">Order proposal · Synthetic data</small>
+<div aria-live="polite" aria-atomic="true"><div class="row"><strong id="total"></strong><b id="packs"></b></div><p id="compare"></p></div>
+<div id="chart"></div>
+<p data-i="chart">Units to order by delay in days. Select a bar to compare.</p>
+</section>
+</div>
+<section class="panel work">
+<div class="row"><h2 data-i="review">Review the order</h2><small id="risk"></small></div>
+<p data-i="selection">Select an item to see how its stock and pack size affect the recommendation.</p>
+<div id="parts">
+<button class="part" id="p0"><span class="name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="9" width="20" height="10" rx="2"/><path d="M5 14h2m2 0h3m4 0h3M8 9V5h8"/></svg><span id="name0">Dock</span></span><strong id="units0"></strong><span id="status0" class="status"></span></button>
+<button class="part" id="p1"><span class="name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 2v5m6-5v5M6 7h12v5a6 6 0 0 1-12 0zM12 18v4"/></svg><span id="name1">Adapter</span></span><strong id="units1"></strong><span id="status1" class="status"></span></button>
+<button class="part" id="p2"><span class="name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 16v-5a9 9 0 0 1 18 0v6q0 5-9 5"/><rect x="3" y="11" width="5" height="8" rx="2"/><rect x="16" y="11" width="5" height="8" rx="2"/></svg><span id="name2">Headset</span></span><strong id="units2"></strong><span id="status2" class="status"></span></button>
+<button class="part" id="p3"><span class="name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v7M5 10h14"/></svg><span id="name3">Mouse</span></span><strong id="units3"></strong><span id="status3" class="status"></span></button>
+</div>
+<div class="trace" aria-live="polite">
+<h3 id="why"></h3>
+<div class="facts">
+<div class="fact"><small data-i="position">Stock position</small><b id="pos"></b><span data-i="calc">On hand − reserved + counted inbound</span></div>
+<div class="fact"><small data-i="target">Target stock</small><b id="need"></b><span id="formula"></span></div>
+<div class="fact"><small data-i="rounded">Whole packs</small><b id="buy"></b><span id="rounding"></span></div>
+</div>
+<p id="action"></p>
+</div>
+<p class="note" data-i="human">Purchasing checks delivery dates and approves any order. This demo sends nothing.</p>
+</section>
+<section class="panel export">
+<h2 data-i="run">Reproduce this plan</h2>
+<p data-i="how">Download the Python file and run the command below with Python 3.10 or later. The CSV and JSON files reflect your current settings.</p>
+<code id="cmd"></code>
+<div class="group"><a id="py" class="download" href="data:text/plain;base64,IiIiT3BlcmF0aW9ucyBMYWIgMTIgfCBPZmZsaW5lLCBzeW50aGV0aWMgSVQgc3RvY2sgcGxhbm5lci4gUHl0aG9uIDMuMTArLgoKcHl0aG9uIHJlc3RvY2sucHkgMwpweXRob24gcmVzdG9jay5weSAzIC0tZXhjbHVkZS1pbmJvdW5kIC0tanNvbgpObyBwdXJjaGFzZSBvcmRlcnMgYXJlIHNlbnQuIEEgcGVyc29uIHJldmlld3MgZXZlcnkgcmVjb21tZW5kYXRpb24uCiIiIgppbXBvcnQgYXJncGFyc2UKaW1wb3J0IGNzdgppbXBvcnQganNvbgppbXBvcnQgc3lzCmZyb20gZGF0YWNsYXNzZXMgaW1wb3J0IGFzZGljdCwgZGF0YWNsYXNzCgoKQGRhdGFjbGFzcyhmcm96ZW49VHJ1ZSkKY2xhc3MgUGFydDoKICAgIGl0ZW06IHN0cgogICAgb25faGFuZDogaW50CiAgICBpbmJvdW5kOiBpbnQKICAgIHJlc2VydmVkOiBpbnQKICAgIGRhaWx5OiBpbnQKICAgIGxlYWQ6IGludAogICAgc2FmZXR5OiBpbnQKICAgIHBhY2s6IGludAoKClBBUlRTID0gKAogICAgUGFydCgiRG9jayIsIDI2LCA0LCAyLCA0LCA1LCA1LCA1KSwKICAgIFBhcnQoIkFkYXB0ZXIiLCA0MCwgMCwgNywgNiwgNiwgNCwgMTApLAogICAgUGFydCgiSGVhZHNldCIsIDE0LCAxMiwgNCwgMywgNSwgNCwgNiksCiAgICBQYXJ0KCJNb3VzZSIsIDY1LCAxMCwgNSwgNSwgNywgNSwgMTApLAopCgoKZGVmIHZhbGlkYXRlKGRlbGF5LCBpbmNsdWRlX2luYm91bmQpOgogICAgaWYgdHlwZShkZWxheSkgaXMgbm90IGludCBvciBub3QgMCA8PSBkZWxheSA8PSAxNDoKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJDaG9vc2UgMCB0byAxNCB3aG9sZSBkYXlzIG9mIGRlbGF5IikKICAgIGlmIHR5cGUoaW5jbHVkZV9pbmJvdW5kKSBpcyBub3QgYm9vbDoKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJJbmJvdW5kIGZsYWcgbXVzdCBiZSBCb29sZWFuIikKCgpkZWYgb3JkZXIocGFydCwgZGVsYXksIGluY2x1ZGVfaW5ib3VuZD1UcnVlKToKICAgIHZhbGlkYXRlKGRlbGF5LCBpbmNsdWRlX2luYm91bmQpCiAgICByb3cgPSBhc2RpY3QocGFydCkKICAgIGlmIG5vdCBpc2luc3RhbmNlKHBhcnQuaXRlbSwgc3RyKSBvciBub3QgcGFydC5pdGVtLnN0cmlwKCk6CiAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigiSXRlbSBuYW1lIGlzIHJlcXVpcmVkIikKICAgIGlmIGFueSh0eXBlKG4pIGlzIG5vdCBpbnQgb3IgbiA8IDAgZm9yIGssIG4gaW4gcm93Lml0ZW1zKCkgaWYgayAhPSAnaXRlbScpIG9yIHBhcnQucGFjayA9PSAwOgogICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIlVzZSBub24tbmVnYXRpdmUgd2hvbGUgbnVtYmVycyBhbmQgYSBwb3NpdGl2ZSBwYWNrIHNpemUiKQogICAgY291bnRlZCA9IHBhcnQuaW5ib3VuZCBpZiBpbmNsdWRlX2luYm91bmQgZWxzZSAwCiAgICBwb3NpdGlvbiA9IHBhcnQub25faGFuZCAtIHBhcnQucmVzZXJ2ZWQgKyBjb3VudGVkCiAgICBkYXlzID0gcGFydC5sZWFkICsgZGVsYXkKICAgIGRlbWFuZCA9IGRheXMgKiBwYXJ0LmRhaWx5CiAgICB0YXJnZXQgPSBkZW1hbmQgKyBwYXJ0LnNhZmV0eQogICAgZ2FwID0gbWF4KDAsIHRhcmdldCAtIHBvc2l0aW9uKQogICAgcGFja3MgPSAoZ2FwICsgcGFydC5wYWNrIC0gMSkgLy8gcGFydC5wYWNrCiAgICB1bml0cyA9IHBhY2tzICogcGFydC5wYWNrCiAgICAjIEEgbmV3IHN0YW5kYXJkIG9yZGVyIGNhbm5vdCByZXNvbHZlIGEgc2hvcnRhZ2UgYmVmb3JlIGl0cyBhcnJpdmFsLgogICAgdW5jb3ZlcmVkID0gbWF4KDAsIGRlbWFuZCAtIHBvc2l0aW9uKQogICAgcmV0dXJuIGRpY3Qocm93LCBjb3VudGVkPWNvdW50ZWQsIHBvc2l0aW9uPXBvc2l0aW9uLCBkYXlzPWRheXMsIGRlbWFuZD1kZW1hbmQsCiAgICAgICAgICAgICAgICB0YXJnZXQ9dGFyZ2V0LCBnYXA9Z2FwLCBwYWNrcz1wYWNrcywgdW5pdHM9dW5pdHMsCiAgICAgICAgICAgICAgICByb3VuZGluZz11bml0cy1nYXAsIHVuY292ZXJlZD11bmNvdmVyZWQpCgoKZGVmIHBsYW4oZGVsYXk9MCwgaW5jbHVkZV9pbmJvdW5kPVRydWUsIHBhcnRzPVBBUlRTKToKICAgIHZhbGlkYXRlKGRlbGF5LCBpbmNsdWRlX2luYm91bmQpCiAgICByb3dzID0gW29yZGVyKHBhcnQsIGRlbGF5LCBpbmNsdWRlX2luYm91bmQpIGZvciBwYXJ0IGluIHBhcnRzXQogICAgaWYgbGVuKHtyWyJpdGVtIl0gZm9yIHIgaW4gcm93c30pICE9IGxlbihyb3dzKToKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJEdXBsaWNhdGUgaXRlbSIpCiAgICByZXR1cm4gZGljdChkZWxheT1kZWxheSwgaW5jbHVkZV9pbmJvdW5kPWluY2x1ZGVfaW5ib3VuZCwKICAgICAgICAgICAgICAgIHVuaXRzPXN1bShyWyJ1bml0cyJdIGZvciByIGluIHJvd3MpLAogICAgICAgICAgICAgICAgcGFja3M9c3VtKHJbInBhY2tzIl0gZm9yIHIgaW4gcm93cyksCiAgICAgICAgICAgICAgICByZXZpZXc9c3VtKHJbImdhcCJdID4gMCBmb3IgciBpbiByb3dzKSwKICAgICAgICAgICAgICAgIHVyZ2VudD1zdW0oclsidW5jb3ZlcmVkIl0gPiAwIGZvciByIGluIHJvd3MpLCByb3dzPXJvd3MpCgoKZGVmIG1haW4oKToKICAgIHBhcnNlciA9IGFyZ3BhcnNlLkFyZ3VtZW50UGFyc2VyKGRlc2NyaXB0aW9uPV9fZG9jX18pCiAgICBwYXJzZXIuYWRkX2FyZ3VtZW50KCdkZWxheScsIHR5cGU9aW50LCBuYXJncz0nPycsIGRlZmF1bHQ9MCwgY2hvaWNlcz1yYW5nZSgxNSkpCiAgICBwYXJzZXIuYWRkX2FyZ3VtZW50KCctLWV4Y2x1ZGUtaW5ib3VuZCcsIGFjdGlvbj0nc3RvcmVfdHJ1ZScsIGhlbHA9J0lnbm9yZSBvcGVuIGRlbGl2ZXJpZXMnKQogICAgZm10ID0gcGFyc2VyLmFkZF9tdXR1YWxseV9leGNsdXNpdmVfZ3JvdXAoKQogICAgZm10LmFkZF9hcmd1bWVudCgnLS1qc29uJywgYWN0aW9uPSdzdG9yZV90cnVlJykKICAgIGZtdC5hZGRfYXJndW1lbnQoJy0tY3N2JywgYWN0aW9uPSdzdG9yZV90cnVlJykKICAgIGFyZ3MgPSBwYXJzZXIucGFyc2VfYXJncygpCiAgICByZXN1bHQgPSBwbGFuKGFyZ3MuZGVsYXksIG5vdCBhcmdzLmV4Y2x1ZGVfaW5ib3VuZCkKICAgIGlmIGFyZ3MuanNvbjoKICAgICAgICBwcmludChqc29uLmR1bXBzKHJlc3VsdCwgaW5kZW50PTIpKQogICAgZWxpZiBhcmdzLmNzdjoKICAgICAgICBmaWVsZHMgPSBbJ2RlbGF5JywgJ2luY2x1ZGVfaW5ib3VuZCcsICpyZXN1bHRbJ3Jvd3MnXVswXV0KICAgICAgICB3cml0ZXIgPSBjc3YuRGljdFdyaXRlcihzeXMuc3Rkb3V0LCBmaWVsZG5hbWVzPWZpZWxkcywgbGluZXRlcm1pbmF0b3I9J1xuJykKICAgICAgICB3cml0ZXIud3JpdGVoZWFkZXIoKQogICAgICAgIGZvciByb3cgaW4gcmVzdWx0Wydyb3dzJ106CiAgICAgICAgICAgIHdyaXRlci53cml0ZXJvdyhkaWN0KHJvdywgZGVsYXk9YXJncy5kZWxheSwgaW5jbHVkZV9pbmJvdW5kPWludChub3QgYXJncy5leGNsdWRlX2luYm91bmQpKSkKICAgIGVsc2U6CiAgICAgICAgcHJpbnQoZiJ7cmVzdWx0Wyd1bml0cyddfSB1bml0cyBmb3IgcmV2aWV3IHwgUGFja3Mge3Jlc3VsdFsncGFja3MnXX0gfCBJdGVtcyBhdCByaXNrIGJlZm9yZSBkZWxpdmVyeSB7cmVzdWx0Wyd1cmdlbnQnXX0iKQogICAgICAgIHByaW50KCJJdGVtIHwgUG9zaXRpb24gfCBUYXJnZXQgfCBHYXAgfCBQYWNrcyB8IFVuaXRzIHwgVW5jb3ZlcmVkIGJlZm9yZSBkZWxpdmVyeSIpCiAgICAgICAgZm9yIHIgaW4gcmVzdWx0Wydyb3dzJ106CiAgICAgICAgICAgIHByaW50KCoocltrXSBmb3IgayBpbiAoJ2l0ZW0nLCdwb3NpdGlvbicsJ3RhcmdldCcsJ2dhcCcsJ3BhY2tzJywndW5pdHMnLCd1bmNvdmVyZWQnKSksIHNlcD0iIHwgIikKCgppZiBfX25hbWVfXyA9PSAnX19tYWluX18nOgogICAgbWFpbigpCg==" download="restock.py">↓ Python</a><a class="download" id="csv" download="restock.csv">↓ CSV</a><a class="download" id="json" download="restock.json">↓ JSON</a></div>
+<details><summary data-i="method">Method and limits</summary>
+<p data-i="explain">The target covers daily demand over the normal lead time plus the shared delay, with safety stock added once. A positive gap rounds up to the next whole pack for each item. Extra units from rounding cannot offset a shortage of another item.</p>
+<p data-i="limits">The model assumes constant demand and treats counted inbound units as available in time. It flags demand that exceeds stock before the new order arrives. An ordinary order cannot cover that interval. Check exact dates and consider an express delivery or a stock transfer.</p>
+<p data-i="scope">Four fictional products, no prices, budgets or warehouse limits. This is a one-time estimate. It does not simulate daily movements, predict demand or connect to a purchasing system.</p>
+</details>
+</section>
+</main>
+<footer><span>Rehaan Rithwan · Operations Lab 12</span><a data-i="back" href="https://10rehaanrithwan-byte.github.io/demos/">All projects →</a></footer>
+<script>
+'use strict';
+const parts=[{"item": "Dock", "on_hand": 26, "inbound": 4, "reserved": 2, "daily": 4, "lead": 5, "safety": 5, "pack": 5}, {"item": "Adapter", "on_hand": 40, "inbound": 0, "reserved": 7, "daily": 6, "lead": 6, "safety": 4, "pack": 10}, {"item": "Headset", "on_hand": 14, "inbound": 12, "reserved": 4, "daily": 3, "lead": 5, "safety": 4, "pack": 6}, {"item": "Mouse", "on_hand": 65, "inbound": 10, "reserved": 5, "daily": 5, "lead": 7, "safety": 5, "pack": 10}];
+function plan(delay,include_inbound){
+  if(!Number.isInteger(delay)||delay<0||delay>14||typeof include_inbound!=='boolean')throw Error('Invalid scenario');
+  const rows=parts.map(p=>{
+    const counted=include_inbound?p.inbound:0;
+    const position=p.on_hand-p.reserved+counted;
+    const days=p.lead+delay;
+    const demand=days*p.daily;
+    const target=demand+p.safety;
+    const gap=Math.max(0,target-position);
+    const packs=Math.ceil(gap/p.pack);
+    const units=packs*p.pack;
+    return {...p,counted,position,days,demand,target,gap,packs,units,rounding:units-gap,uncovered:Math.max(0,demand-position)};
+  });
+  const sum=key=>rows.reduce((s,r)=>s+r[key],0);
+  return {delay,include_inbound,units:sum('units'),packs:sum('packs'),review:rows.filter(r=>r.gap>0).length,
+    urgent:rows.filter(r=>r.uncovered>0).length,rows};
+}
+function csv(data){
+  const fields=Object.keys(data.rows[0]);
+  const lines=data.rows.map(r=>[data.delay,Number(data.include_inbound),...fields.map(k=>r[k])]);
+  return [['delay','include_inbound',...fields],...lines].map(row=>row.join(',')).join('\n')+'\n';
+}
+const get=id=>document.getElementById(id);
+const put=(id,t)=>{get(id).textContent=t};
+const fixed=Array.from(document.querySelectorAll('[data-i]'));
+const english=Object.fromEntries(fixed.map(e=>[e.dataset.i,e.textContent]));
+const german={
+  over:'12 / IT-Beschaffung · Python',title:'IT-Nachschub planen',
+  intro:'Ein Lieferant ist im Verzug. Wie viel Zubehör sollte die IT bestellen und welche Artikel könnten vor der Lieferung ausgehen?',
+  delay:'Lieferverzug',onTime:'Pünktlich',reset:'Zurücksetzen',inbound:'Bestätigte Zugänge einrechnen',
+  help:'Entferne das Häkchen, falls auch die bereits bestellten Artikel zu spät eintreffen.',
+  proposal:'Bestellvorschlag · Fiktive Daten',chart:'Bestellmenge nach Verzug in Tagen. Wähle einen Balken zum Vergleich.',
+  review:'Bestellung prüfen',selection:'Wähle einen Artikel, um Bestand und Packungsgröße in der Berechnung zu sehen.',
+  position:'Bestandsposition',calc:'Lagerbestand − Reservierungen + berücksichtigte Zugänge',
+  target:'Zielbestand',rounded:'Ganze Packungen',
+  human:'Der Einkauf prüft die Termine und gibt die Bestellung frei. Die Demo löst keine Bestellung aus.',
+  run:'Plan nachrechnen',how:'Lade die Python-Datei herunter und führe den Befehl mit Python ab Version 3.10 aus. CSV und JSON enthalten die aktuellen Einstellungen.',
+  method:'Methode und Grenzen',
+  explain:'Der Zielbestand deckt den Tagesbedarf über die reguläre Lieferzeit und die zusätzlichen Tage ab. Der Sicherheitsbestand wird einmal addiert. Jede positive Lücke wird auf ganze Packungen aufgerundet. Ein Überschuss bei einem Artikel gleicht keinen Fehlbestand bei einem anderen aus.',
+  limits:'Der Tagesbedarf ist konstant. Berücksichtigte Zugänge treffen rechtzeitig ein. Ist der Bedarf bis zur neuen Lieferung größer als der verfügbare Bestand, droht ein Engpass. Eine reguläre Bestellung hilft dann zu spät. Termine prüfen und bei Bedarf umlagern oder eine Expresslieferung anfragen.',
+  scope:'Vier fiktive Artikel, ohne Preise, Budgets oder Lagergrenzen. Diese einmalige Schätzung bildet keine täglichen Bewegungen ab, prognostiziert keinen Bedarf und ist mit keinem Einkaufssystem verbunden.',
+  back:'Alle Projekte →'
+};
+let lang=new URLSearchParams(location.search).get('lang')==='de'?'de':'en';
+let selected=1;
+const t=(en,de)=>lang==='en'?en:de;
+const units=n=>n+t(n===1?' unit':' units',' Stück');
+const days=n=>n+t(n===1?' day':' days',n===1?' Tag':' Tage');
+const packs=n=>n+t(n===1?' pack':' packs',n===1?' Packung':' Packungen');
+const name=r=>r.item==='Mouse'?t('Mouse','Maus'):r.item;
+const pressed=(el,on)=>el.setAttribute('aria-pressed',String(on));
+const shortcuts={now:0,three:3,week:7};
+function setDelay(n){get('delay').value=n;render()}
+const bars=Array.from({length:15},(_,i)=>{
+  const button=document.createElement('button');
+  const fill=document.createElement('i');
+  const label=document.createElement('span');
+  label.textContent=String(i);
+  button.className='bar';
+  button.append(fill,label);
+  button.addEventListener('click',()=>setDelay(i));
+  get('chart').append(button);
+  return {button,fill};
+});
+function detail(r,delay){
+  put('why',name(r)+' · '+t('Order proposal','Bestellvorschlag')+' '+units(r.units));
+  put('pos',r.on_hand+' − '+r.reserved+' + '+r.counted+' = '+r.position);
+  put('need',r.daily+' × ('+r.lead+' + '+delay+') + '+r.safety+' = '+r.target);
+  put('formula',t('Daily demand × (lead days + delay) + safety stock','Tagesbedarf × (Lieferzeit + Verzug) + Sicherheitsbestand'));
+  put('buy',r.packs+' × '+r.pack+' = '+r.units);
+  put('rounding',t('Gap of '+units(r.gap)+' · '+r.rounding+' extra after rounding',
+    'Fehlmenge '+units(r.gap)+' · '+r.rounding+' zusätzlich durch Rundung'));
+  const risk=r.uncovered>0;
+  let message=t('Stock covers expected demand and the safety buffer. No new order needed.',
+    'Der Bestand deckt den Bedarf und die Reserve. Keine Nachbestellung nötig.');
+  if(risk){
+    message=t('Potential shortage before delivery in '+days(r.days)+' — '+units(r.uncovered)+'. Check for a transfer or faster shipping.',
+      'Möglicher Engpass bis zur Lieferung in '+r.days+' Tagen — '+units(r.uncovered)+'. Umlagerung oder Expresslieferung prüfen.');
+  }else if(r.gap){
+    message=t('Demand is covered, but the safety buffer is short by '+units(r.gap)+'. Review a regular order.',
+      'Der Bedarf ist gedeckt, aber zur Reserve fehlen '+units(r.gap)+'. Reguläre Bestellung prüfen.');
+  }
+  get('action').className=risk?'risk':'';
+  put('action',message);
+}
+function render(){
+  const delay=Number(get('delay').value),include=get('inbound').checked;
+  const data=plan(delay,include);
+  const base=plan(0,include).units;
+  put('days',days(delay));
+  get('delay').setAttribute('aria-valuetext',days(delay));
+  for(const [id,n] of Object.entries(shortcuts))pressed(get(id),n===delay);
+  put('total',units(data.units));
+  put('packs',packs(data.packs)+' · '+data.review+t(data.review===1?' item':' items',' Artikel'));
+  put('compare',t('On time','Pünktlich')+' '+units(base)+' · +'+units(data.units-base)+t(' from delay',' durch Verzug'));
+  const ceiling=plan(14,false).units;
+  bars.forEach(({button,fill},i)=>{
+    const value=plan(i,include).units;
+    button.title=days(i)+' · '+units(value);
+    button.setAttribute('aria-label',button.title);
+    pressed(button,i===delay);
+    fill.style.height=Math.max(3,Math.round(79*value/ceiling))+'px';
+  });
+  put('risk',data.urgent+t(data.urgent===1?' item at risk':' items at risk',' Artikel mit Engpassrisiko'));
+  data.rows.forEach((r,i)=>{
+    put('name'+i,name(r));
+    put('units'+i,units(r.units));
+    put('status'+i,r.uncovered?t('At risk · '+r.uncovered+' short','Engpass · '+r.uncovered+(r.uncovered===1?' fehlt':' fehlen')):
+      r.gap?t('Buffer low','Reserve knapp'):t('Stock sufficient','Bestand reicht'));
+    get('status'+i).className='status'+(r.uncovered?' risk':'');
+    pressed(get('p'+i),i===selected);
+  });
+  detail(data.rows[selected],delay);
+  put('cmd','python restock.py '+delay+(include?'':' --exclude-inbound'));
+  get('csv').href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv(data));
+  get('json').href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(data,null,2)+'\n');
+}
+function translate(code){
+  lang=code;
+  const words=t(english,german);
+  document.documentElement.lang=lang;
+  document.title=words.title+' · Rehaan Rithwan';
+  fixed.forEach(el=>{el.textContent=words[el.dataset.i]});
+  for(const id of ['en','de'])pressed(get(id),lang===id);
+  render();
+}
+for(const id of ['en','de'])get(id).addEventListener('click',()=>translate(id));
+for(const [id,n] of Object.entries(shortcuts))get(id).addEventListener('click',()=>setDelay(n));
+parts.forEach((p,i)=>get('p'+i).addEventListener('click',()=>{selected=i;render()}));
+get('delay').addEventListener('input',render);
+get('inbound').addEventListener('change',render);
+get('reset').addEventListener('click',()=>{selected=1;get('inbound').checked=true;setDelay(3)});
+translate(lang);
+
+</script>
+</body>
+</html>
